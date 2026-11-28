@@ -17,3 +17,9 @@ class ReportResponse(BaseModel):
     date: datetime.date
     title: str
     description: str
+
+
+class ReportUpdate(BaseModel):
+    date: datetime.date = None
+    title: str = ""
+    description: str = ""
