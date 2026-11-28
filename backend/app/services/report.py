@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.report import UNIQUE_DATE_CONSTRAINT, Report
-from app.schemas.report import ReportRequest
+from app.schemas.report import ReportRequest, ReportUpdate
 
 
 class ReportAlreadyExistsError(Exception):
@@ -48,3 +48,18 @@ async def delete_report(session: AsyncSession, user_id: UUID, report_id: UUID) -
     report = await get_owned_report(session=session, user_id=user_id, report_id=report_id)
     await session.delete(report)
     await session.commit()
+
+
+async def update_report(session: AsyncSession, user_id: UUID, report_id: UUID, body: ReportUpdate) -> Report:
+    changes = body.model_dump(exclude_unset=True)
+    report = await get_owned_report(session=session, user_id=user_id, report_id=report_id)
+    for field, value in changes.items():
+        setattr(report, field, value)
+    try:
+        await session.commit()
+    except IntegrityError as error:
+        await session.rollback()
+        if UNIQUE_DATE_CONSTRAINT in str(error):
+            raise ReportAlreadyExistsError from error
+        raise
+    return report
