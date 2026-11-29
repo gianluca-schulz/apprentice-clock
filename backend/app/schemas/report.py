@@ -1,7 +1,7 @@
 import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 
 
 class ReportRequest(BaseModel):
@@ -20,6 +20,13 @@ class ReportResponse(BaseModel):
 
 
 class ReportUpdate(BaseModel):
-    date: datetime.date = None
-    title: str = ""
-    description: str = ""
+    model_config = ConfigDict(extra="forbid")
+    title: str | None = None
+    description: str | None = None
+    
+    @field_validator("title", "description")
+    @classmethod
+    def refuse_null(cls, value):
+        if value is None:
+            raise ValueError("must not be null")
+        return value
