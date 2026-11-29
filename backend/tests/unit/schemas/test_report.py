@@ -59,21 +59,20 @@ def test_empty_title():
     assert update.model_dump(exclude_unset=True) == {"title": ""}
 
 
-def test_all_field():
-    update = ReportUpdate(title="newtitle", description="newdescription", date=FIXED_DATE)
+def test_title_and_description():
+    update = ReportUpdate(title="newtitle", description="newdescription")
     assert update.model_dump(exclude_unset=True) == {
         "title": "newtitle",
-        "description": "newdescription",
-        "date": FIXED_DATE,
+        "description": "newdescription"
     }
 
 
-@pytest.mark.parametrize("field", ["title", "description", "date"])
+@pytest.mark.parametrize("field", ["title", "description"])
 def test_none_is_refused(field):
     with pytest.raises(ValidationError):
         ReportUpdate(**{field: None})
 
 
-def test_invalid_date_throws_validation_error():
+def test_update_refuses_a_date():
     with pytest.raises(ValidationError):
-        ReportUpdate(date="abc")
+        ReportUpdate(date=FIXED_DATE)
