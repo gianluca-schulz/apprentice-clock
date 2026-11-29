@@ -147,14 +147,14 @@ async def test_change_only_report_title(saved_user, saved_report, session, sessi
     assert updated_report.date == saved_report.date
 
 
-async def test_all_fields_are_changed(saved_report, saved_user, session, session_factory):
-    update_data = ReportUpdate(title="newtesttitle", description="newtestdesciption", date=datetime.date(2025, 11, 26))
+async def test_title_and_description_are_changed(saved_report, saved_user, session, session_factory):
+    update_data = ReportUpdate(title="newtesttitle", description="newtestdesciption")
     await update_report(session=session, user_id=saved_user.id, report_id=saved_report.id, body=update_data)
     async with session_factory() as update_session:
         updated_report = await update_session.get(Report, saved_report.id)
     assert updated_report.title == update_data.title
     assert updated_report.description == update_data.description
-    assert updated_report.date == update_data.date
+    assert updated_report.date == saved_report.date
 
 
 async def test_change_to_empty_title(saved_report, saved_user, session, session_factory):
@@ -163,22 +163,6 @@ async def test_change_to_empty_title(saved_report, saved_user, session, session_
     async with session_factory() as update_session:
         updated_report = await update_session.get(Report, saved_report.id)
     assert updated_report.title == ""
-
-
-async def test_date_clashed_with_other_report(saved_report, saved_user, session, session_factory):
-    second_report_date = datetime.date(2020, 11, 26)
-    second_report = Report(
-        user_id=saved_user.id, date=second_report_date, title="testtitle", description="testdescription"
-    )
-    async with session_factory() as second_report_session:
-        second_report_session.add(second_report)
-        await second_report_session.commit()
-    update_data = ReportUpdate(date=second_report_date)
-    with pytest.raises(ReportAlreadyExistsError):
-        await update_report(session=session, user_id=saved_user.id, report_id=saved_report.id, body=update_data)
-    async with session_factory() as saved_user_session:
-        report = await saved_user_session.get(Report, saved_report.id)
-        assert report.date == saved_report.date
 
 
 async def test_update_report_of_another_user_raises_not_found(

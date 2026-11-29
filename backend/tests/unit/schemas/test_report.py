@@ -61,10 +61,7 @@ def test_empty_title():
 
 def test_title_and_description():
     update = ReportUpdate(title="newtitle", description="newdescription")
-    assert update.model_dump(exclude_unset=True) == {
-        "title": "newtitle",
-        "description": "newdescription"
-    }
+    assert update.model_dump(exclude_unset=True) == {"title": "newtitle", "description": "newdescription"}
 
 
 @pytest.mark.parametrize("field", ["title", "description"])

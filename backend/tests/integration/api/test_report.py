@@ -190,14 +190,18 @@ def test_patch_report_changes_only_the_title(client, auth_header, created_report
     assert get_response.json()["date"] == created_report["date"]
 
 
-def test_patch_report_changes_all_fields(client, auth_header, created_report):
-    update = client.patch(f"/api/v1/reports/{created_report['id']}", json=REQUEST_2027, headers=auth_header)
+def test_patch_report_changes_title_and_description_fields(client, auth_header, created_report):
+    update = client.patch(
+        f"/api/v1/reports/{created_report['id']}",
+        json={"title": REQUEST_2027["title"], "description": REQUEST_2027["description"]},
+        headers=auth_header,
+    )
     assert update.status_code == 200
     get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
     assert get_response.status_code == 200
     assert get_response.json()["title"] == REQUEST_2027["title"]
     assert get_response.json()["description"] == REQUEST_2027["description"]
-    assert get_response.json()["date"] == REQUEST_2027["date"]
+    assert get_response.json()["date"] == created_report["date"]
 
 
 def test_patch_report_with_empty_body_changes_nothing(client, auth_header, created_report):
@@ -210,27 +214,11 @@ def test_patch_report_with_empty_body_changes_nothing(client, auth_header, creat
 
 @pytest.mark.parametrize(
     "body",
-    [{"title": None}, {"date": "abc"}, {"description": None}, {"date": None}],
+    [{"title": None}, {"description": None}, {"date": "2025-11-26"}],
 )
 def test_patch_report_with_invalid_body_returns_422(client, auth_header, created_report, body):
     update = client.patch(f"/api/v1/reports/{created_report['id']}", json=body, headers=auth_header)
     assert update.status_code == 422
-
-
-def test_patch_report_to_taken_date_returns_409(client, auth_header, created_report):
-    response = client.post(
-        "/api/v1/reports",
-        json=REQUEST_2027,
-        headers=auth_header,
-    )
-    assert response.status_code == 201
-    update = client.patch(
-        f"/api/v1/reports/{created_report['id']}", json={"date": REQUEST_2027["date"]}, headers=auth_header
-    )
-    assert update.status_code == 409
-    get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
-    assert get_response.status_code == 200
-    assert get_response.json()["date"] == created_report["date"]
 
 
 def test_patch_report_of_another_user_returns_404(client, auth_header, created_report, second_auth_header):

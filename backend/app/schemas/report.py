@@ -23,7 +23,7 @@ class ReportUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str | None = None
     description: str | None = None
-    
+
     @field_validator("title", "description")
     @classmethod
     def refuse_null(cls, value):
