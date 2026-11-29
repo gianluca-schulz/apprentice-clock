@@ -79,6 +79,7 @@ The rule "once per day" is enforced by the database with `UNIQUE (user_id, date)
 - Decided: no `CHECK` constraints for now, because no text field has a rule.
 - Decided: no `created_at` and `updated_at` on `reports`, see above.
 - Decided: every field of a report can be changed, including `date`. A change of the date that collides with another report of that day (same user) is refused with `409`, because of `UNIQUE (user_id, date)`. The database decides, like at create, so two requests at the same moment are handled the same way.
+- Decided: an update changes only the fields that were sent, and an explicit `null` is refused. A field sent as an empty text becomes empty. An update with an empty body `{}` is valid: it changes nothing and answers `200` with the report.
 
 ## ER diagram
 
