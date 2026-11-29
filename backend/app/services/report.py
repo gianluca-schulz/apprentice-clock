@@ -55,11 +55,5 @@ async def update_report(session: AsyncSession, user_id: UUID, report_id: UUID, b
     report = await get_owned_report(session=session, user_id=user_id, report_id=report_id)
     for field, value in changes.items():
         setattr(report, field, value)
-    try:
-        await session.commit()
-    except IntegrityError as error:
-        await session.rollback()
-        if UNIQUE_DATE_CONSTRAINT in str(error):
-            raise ReportAlreadyExistsError from error
-        raise
+    await session.commit()
     return report

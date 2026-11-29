@@ -62,6 +62,4 @@ async def patch_user_report(
         report = await update_report(session=session, user_id=user.id, report_id=report_id, body=body)
     except ReportNotFoundError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail=REPORT_NOT_FOUND_DETAIL)
-    except ReportAlreadyExistsError:
-        raise HTTPException(status.HTTP_409_CONFLICT, detail=REPORT_ALREADY_EXISTS_DETAIL)
     return ReportResponse.model_validate(report)
