@@ -60,7 +60,7 @@ A report is a text about one day. Nothing in the app needs to know when a row wa
 - One user has many reports (one-to-many), at most one per day. Each report belongs to exactly one user.
 - The owner is the logged-in user, taken from the token, never from the request body.
 - The `title` and the `description` may both be empty, so a report can be created with only a date and filled in later. A missing text field counts as an empty one. Nothing is trimmed: the text is stored as the client sent it.
-- A report can be read, changed (all fields, including the date) and deleted by its owner only.
+- A report can be read, changed (title and description, not the date) and deleted by its owner only.
 
 ### One report per day
 
@@ -78,8 +78,8 @@ The rule "once per day" is enforced by the database with `UNIQUE (user_id, date)
 - Decided: nothing is trimmed. Title and description are stored exactly as sent. Trimming can be added later if stray spaces cause problems.
 - Decided: no `CHECK` constraints for now, because no text field has a rule.
 - Decided: no `created_at` and `updated_at` on `reports`, see above.
-- Decided: every field of a report can be changed, including `date`. A change of the date that collides with another report of that day (same user) is refused with `409`, because of `UNIQUE (user_id, date)`. The database decides, like at create, so two requests at the same moment are handled the same way.
-- Decided: an update changes only the fields that were sent, and an explicit `null` is refused. A field sent as an empty text becomes empty. An update with an empty body `{}` is valid: it changes nothing and answers `200` with the report.
+- Decided: only `title` and `description` of a report can be changed. The `date` is set when the report is created and stays. After the review by Max (PR #34). So an update can never collide with `UNIQUE (user_id, date)`.
+- Decided: an update changes only the fields that were sent. A field sent as an empty text becomes empty. An explicit `null`, a `date` or any other unknown field is refused with `422`, so a client never believes that something was changed when it was ignored. An update with an empty body `{}` is valid: it changes nothing and answers `200` with the report.
 
 ## ER diagram
 
