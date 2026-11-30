@@ -20,6 +20,8 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run pytest
   webapp_validation:
+    needs: detect
+    if: needs.detect.outputs.webapp == 'true'
     defaults:
       run:
         working-directory: ./webapp
@@ -35,3 +37,18 @@ jobs:
       - run: pnpm install --frozen-lockfile    
       - run: pnpm lint
       - run: pnpm build
+  detect:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      webapp: ${{ steps.filter.outputs.webapp }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            webapp:
+              - 'webapp/**'
+          
