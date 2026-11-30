@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.models.report import Report
-from app.schemas.report import ReportRequest
+from app.schemas.report import ReportRequest, ReportUpdate
 from app.services.report import (
     ReportAlreadyExistsError,
     ReportNotFoundError,
@@ -14,6 +14,7 @@ from app.services.report import (
     delete_report,
     get_owned_report,
     list_reports,
+    update_report,
 )
 
 REQUEST_2026 = ReportRequest(date=datetime.date(2026, 11, 26), title="testtitle", description="testdescription")
@@ -134,3 +135,48 @@ async def test_delete_report_of_another_user_raises_not_found(
 async def test_delete_unknown_report_raises_not_found(session, saved_user, saved_report):
     with pytest.raises(ReportNotFoundError):
         await delete_report(session=session, user_id=saved_user.id, report_id=uuid4())
+
+
+async def test_change_only_report_title(saved_user, saved_report, session, session_factory):
+    update_data = ReportUpdate(title="newtesttitle")
+    await update_report(session=session, user_id=saved_user.id, report_id=saved_report.id, body=update_data)
+    async with session_factory() as update_session:
+        updated_report = await update_session.get(Report, saved_report.id)
+    assert updated_report.title == update_data.title
+    assert updated_report.description == saved_report.description
+    assert updated_report.date == saved_report.date
+
+
+async def test_title_and_description_are_changed(saved_report, saved_user, session, session_factory):
+    update_data = ReportUpdate(title="newtesttitle", description="newtestdesciption")
+    await update_report(session=session, user_id=saved_user.id, report_id=saved_report.id, body=update_data)
+    async with session_factory() as update_session:
+        updated_report = await update_session.get(Report, saved_report.id)
+    assert updated_report.title == update_data.title
+    assert updated_report.description == update_data.description
+    assert updated_report.date == saved_report.date
+
+
+async def test_change_to_empty_title(saved_report, saved_user, session, session_factory):
+    update_data = ReportUpdate(title="")
+    await update_report(session=session, user_id=saved_user.id, report_id=saved_report.id, body=update_data)
+    async with session_factory() as update_session:
+        updated_report = await update_session.get(Report, saved_report.id)
+    assert updated_report.title == ""
+
+
+async def test_update_report_of_another_user_raises_not_found(
+    saved_report, session, session_factory, second_saved_user
+):
+    update_data = ReportUpdate(title="newtesttitle")
+    with pytest.raises(ReportNotFoundError):
+        await update_report(session=session, user_id=second_saved_user.id, report_id=saved_report.id, body=update_data)
+    async with session_factory() as saved_user_session:
+        report = await saved_user_session.get(Report, saved_report.id)
+        assert report.title == saved_report.title
+
+
+async def test_update_unknown_report_raises_not_found(saved_report, saved_user, session):
+    update_data = ReportUpdate(title="newtesttitle")
+    with pytest.raises(ReportNotFoundError):
+        await update_report(session=session, user_id=saved_user.id, report_id=uuid4(), body=update_data)

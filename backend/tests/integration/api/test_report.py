@@ -176,3 +176,71 @@ def test_delete_report_without_token_returns_401(client):
 def test_delete_report_with_invalid_id_returns_422(client, auth_header):
     response = client.delete("/api/v1/reports/abc", headers=auth_header)
     assert response.status_code == 422
+
+
+def test_patch_report_changes_only_the_title(client, auth_header, created_report):
+    update = client.patch(
+        f"/api/v1/reports/{created_report['id']}", json={"title": "newtesttitle"}, headers=auth_header
+    )
+    assert update.status_code == 200
+    get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
+    assert get_response.status_code == 200
+    assert get_response.json()["title"] == "newtesttitle"
+    assert get_response.json()["description"] == created_report["description"]
+    assert get_response.json()["date"] == created_report["date"]
+
+
+def test_patch_report_changes_title_and_description_fields(client, auth_header, created_report):
+    update = client.patch(
+        f"/api/v1/reports/{created_report['id']}",
+        json={"title": REQUEST_2027["title"], "description": REQUEST_2027["description"]},
+        headers=auth_header,
+    )
+    assert update.status_code == 200
+    get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
+    assert get_response.status_code == 200
+    assert get_response.json()["title"] == REQUEST_2027["title"]
+    assert get_response.json()["description"] == REQUEST_2027["description"]
+    assert get_response.json()["date"] == created_report["date"]
+
+
+def test_patch_report_with_empty_body_changes_nothing(client, auth_header, created_report):
+    update = client.patch(f"/api/v1/reports/{created_report['id']}", json={}, headers=auth_header)
+    assert update.status_code == 200
+    get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
+    assert get_response.status_code == 200
+    assert get_response.json() == created_report
+
+
+@pytest.mark.parametrize(
+    "body",
+    [{"title": None}, {"description": None}, {"date": "2025-11-26"}],
+)
+def test_patch_report_with_invalid_body_returns_422(client, auth_header, created_report, body):
+    update = client.patch(f"/api/v1/reports/{created_report['id']}", json=body, headers=auth_header)
+    assert update.status_code == 422
+
+
+def test_patch_report_of_another_user_returns_404(client, auth_header, created_report, second_auth_header):
+    update = client.patch(
+        f"/api/v1/reports/{created_report['id']}", json={"title": "newtesttitle"}, headers=second_auth_header
+    )
+    assert update.status_code == 404
+    get_response = client.get(f"/api/v1/reports/{created_report['id']}", headers=auth_header)
+    assert get_response.status_code == 200
+    assert get_response.json()["title"] == created_report["title"]
+
+
+def test_patch_unknown_report_returns_404(client, auth_header, created_report):
+    update = client.patch(f"/api/v1/reports/{uuid4()}", json={}, headers=auth_header)
+    assert update.status_code == 404
+
+
+def test_patch_report_without_token_returns_401(client):
+    update = client.patch(f"/api/v1/reports/{uuid4()}", json={})
+    assert update.status_code == 401
+
+
+def test_patch_report_with_invalid_id_returns_422(client, auth_header):
+    update = client.patch("/api/v1/reports/abc", json={}, headers=auth_header)
+    assert update.status_code == 422
