@@ -4,17 +4,14 @@ The web frontend of Apprentice Clock: Next.js (App Router), React, TypeScript an
 
 ## Setup
 
-The Node version is pinned in `.node-version` in the repo root. `nvm` does not read this file by itself, so pass the version to it. Run this in the repo root:
-
-```bash
-nvm use "$(cat .node-version)"
-```
+The Node version is pinned in `webapp/.nvmrc`. `nvm` reads this file when you run `nvm use` in `webapp/`. It does not switch by itself when you enter the folder.
 
 The package manager is `pnpm`. Its version is pinned in `package.json` (`packageManager`).
 
 Install and run, from `webapp/`:
 
 ```bash
+nvm use
 pnpm install
 pnpm dev
 ```
@@ -40,12 +37,13 @@ Variables that start with `NEXT_PUBLIC_` are written into the JavaScript that is
 
 ## CI
 
-The `webapp_validation` job in `.github/workflows/backend-ci.yml` installs from the lock file, runs ESLint and builds. It runs only when files in `webapp/` changed, which the `detect` job finds out.
+The `webapp_validation` job in `.github/workflows/webapp-ci.yml` installs from the lock file, runs ESLint and builds. It runs only when files in `webapp/` or the workflow file itself changed, which the `detect` job finds out.
 
 ## Files
 
 | File | What it is for |
 | --- | --- |
+| `.nvmrc` | The Node version, read by `nvm` and by CI. |
 | `package.json` | Name, scripts, dependencies and the `pnpm` version. |
 | `pnpm-lock.yaml` | The exact version of every installed package. Written by `pnpm`, committed, not edited by hand. |
 | `pnpm-workspace.yaml` | `pnpm` settings. Here: the packages `sharp` and `unrs-resolver` may not run their build scripts during install. |
