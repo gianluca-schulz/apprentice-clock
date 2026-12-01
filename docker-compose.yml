@@ -36,5 +36,16 @@ services:
       start_period: 30s
     ports:
       - "8000:8000"
+  webapp:
+    build: ./webapp
+    ports:
+      - "3000:3000"
+    command: pnpm dev
+    volumes:
+      - ./webapp/src:/app/src
+      - ./webapp/public:/app/public
+    depends_on:
+      backend:
+        condition: service_healthy
 volumes:
   postgresql:
