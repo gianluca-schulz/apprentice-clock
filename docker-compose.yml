@@ -20,6 +20,9 @@ services:
     build: ./backend
     env_file:
       - ./backend/.env
+    volumes:
+      - ./backend/app/:/app/app
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host '0.0.0.0' --reload"
     environment:
       - DATABASE_URL=postgresql+psycopg://apprentice-clock:apprentice-clock@postgres:5432/apprentice-clock
     depends_on:
