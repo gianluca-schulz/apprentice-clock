@@ -22,12 +22,12 @@ def create_app(settings: Settings) -> FastAPI:
 
     app = FastAPI(title="apprentice-clock", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.allowed_origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+        CORSMiddleware,
+        allow_origins=settings.allowed_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(report_router, prefix="/api/v1")
