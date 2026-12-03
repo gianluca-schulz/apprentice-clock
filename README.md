@@ -60,7 +60,7 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and 
 | What | Address |
 | --- | --- |
 | Webapp | <http://localhost:3000> |
-| Backend health check | <http://localhost:8000/api/v1/health> |
+| Health check, shows the state of the backend and the database | <http://localhost:8000/api/v1/health> |
 | API docs | <http://localhost:8000/docs> |
 | Database | `localhost:5433` |
 
@@ -99,7 +99,7 @@ The database must be running and set up, see "Run the database", "Configure the 
    uv run fastapi dev
    ```
 
-5. Open the health check in your browser: <http://localhost:8000/api/v1/health>. It should answer with `{"status":"ok"}`. The API docs are at <http://localhost:8000/docs>.
+5. Open the health check in your browser: <http://localhost:8000/api/v1/health>. It should answer with `{"backend":"up","database":"up"}`. If the database is down, the answer is `{"backend":"up","database":"down"}`, still with status `200`. The API docs are at <http://localhost:8000/docs>.
 6. Optional: call the health check from a second terminal with `curl`. The option `-i` also shows the status code and the headers of the response:
 
    ```bash
