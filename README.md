@@ -43,7 +43,7 @@ The data is stored in a database. Each entry has these fixed fields:
 
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running. All commands run in the root folder.
 
-1. Once, after cloning: create the settings file of the backend. The example values for `SECRET_KEY` and `TOKEN_EXPIRATION_DAYS` work locally, and Compose sets `DATABASE_URL` itself:
+1. Once, after cloning: create the settings file of the backend. The example values for `SECRET_KEY`, `TOKEN_EXPIRATION_DAYS` and `CORS_ORIGINS` work locally, and Compose sets `DATABASE_URL` and `CORS_ORIGINS` itself:
 
    ```bash
    cp backend/.env.example backend/.env
@@ -163,7 +163,7 @@ Port 5433 on your computer is mapped to port 5432 in the container. That is why 
 
 ## Configure the backend
 
-The backend reads its settings from environment variables, or from the file `backend/.env`. The settings are `DATABASE_URL` (the address of the database), `SECRET_KEY` (signs the login tokens) and `TOKEN_EXPIRATION_DAYS`.
+The backend reads its settings from environment variables, or from the file `backend/.env`. The settings are `DATABASE_URL` (the address of the database), `SECRET_KEY` (signs the login tokens), `TOKEN_EXPIRATION_DAYS` and `CORS_ORIGINS` (the origins of websites that may call the API from a browser, separated by commas, for example `http://localhost:3000` for the webapp). None of them has a default.
 
 1. Go to the backend folder and copy the example file. `.env.example` is committed to Git, `.env` is ignored by Git, so your own values never end up in the repository:
 
@@ -178,7 +178,7 @@ The backend reads its settings from environment variables, or from the file `bac
    postgresql+psycopg://<user>:<password>@<host>:<port>/<database>
    ```
 
-3. If `DATABASE_URL` is missing, creating the settings fails with `Field required`. That is on purpose: the app should not start with a wrong or guessed database.
+3. If a setting is missing, for example `DATABASE_URL` or `CORS_ORIGINS`, creating the settings fails with `Field required`. That is on purpose: the app should not start with a wrong or guessed database, or with origins nobody chose.
 
 The password in `docker-compose.yml` only protects a throwaway database on your own computer. A password for production never goes into Git. It is set as an environment variable on the server.
 

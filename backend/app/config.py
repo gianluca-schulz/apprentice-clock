@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     database_url: str
     secret_key: str
     token_expiration_days: int
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str
 
     @property
     def allowed_origins(self) -> list[str]:

@@ -24,6 +24,7 @@ def app_settings(database_url: str) -> Settings:
         database_url=database_url,
         secret_key="testkeyhastbelongersowemakeitwaylongerthanbefore",
         token_expiration_days=1,
+        cors_origins="http://localhost:3000",
     )
 
 

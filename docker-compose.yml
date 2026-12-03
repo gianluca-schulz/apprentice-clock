@@ -25,6 +25,7 @@ services:
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host '0.0.0.0' --reload"
     environment:
       - DATABASE_URL=postgresql+psycopg://apprentice-clock:apprentice-clock@postgres:5432/apprentice-clock
+      - CORS_ORIGINS=http://localhost:3000
     depends_on:
       postgres:
         condition: service_healthy
