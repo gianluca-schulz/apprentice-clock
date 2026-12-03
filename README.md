@@ -27,7 +27,7 @@ Daily reports are easy to forget. Often nobody checks them right away, so appren
 - Backend: Python 3.13 with FastAPI, managed with `uv`
 - Database: PostgreSQL
 - Frontend: Next.js with TypeScript
-- Docker for running the backend as a container
+- Docker Compose for running the database, the backend and the webapp together
 
 ## Data
 
@@ -39,9 +39,46 @@ The data is stored in a database. Each entry has these fixed fields:
 - User ID
 - Daily report
 
-## Run it locally
+## Run everything
 
-The backend currently has one endpoint, a health check.
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running. All commands run in the root folder.
+
+1. Once, after cloning: create the settings file of the backend. The example values for `SECRET_KEY` and `TOKEN_EXPIRATION_DAYS` work locally, and Compose sets `DATABASE_URL` itself:
+
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+
+2. Start the database, the backend and the webapp with one command. `--build` builds the images first:
+
+   ```bash
+   docker compose up --build
+   ```
+
+   The backend starts when the database is healthy and runs the migrations. The webapp starts when the backend is healthy.
+
+| What | Address |
+| --- | --- |
+| Webapp | <http://localhost:3000> |
+| Backend health check | <http://localhost:8000/api/v1/health> |
+| API docs | <http://localhost:8000/docs> |
+| Database | `localhost:5433` |
+
+Changes in `backend/app/`, `webapp/src/` and `webapp/public/` reload by themselves. After other changes, for example to dependencies or config files, run the command again.
+
+Stop with `Ctrl + C`, then remove the containers. The data of the database stays:
+
+```bash
+docker compose down
+```
+
+On macOS, if Docker reports `operation not permitted`, allow Docker to access the folder in System Settings, under Privacy & Security, Files and Folders, and restart Docker Desktop.
+
+The webapp has its own [README](webapp/README.md).
+
+## Run the backend without Docker
+
+The database must be running and set up, see "Run the database", "Configure the backend" and "Run the migrations". Stop the backend of Compose first, because both use port 8000.
 
 1. Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/). It also downloads the right Python version for the project.
 2. Go to the backend folder:
@@ -90,12 +127,12 @@ The tests use [`pytest`](https://docs.pytest.org/). They live in `backend/tests/
 
 ## Run the database
 
-PostgreSQL runs in a container, described in `docker-compose.yml` in the root folder. You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running. The backend does not use the database yet, but it will once the user model is added.
+To run only the database, for example for development without Docker. PostgreSQL runs in a container, described in `docker-compose.yml` in the root folder. You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running.
 
 1. In the root folder, start the database. The option `-d` runs it in the background:
 
    ```bash
-   docker compose up -d
+   docker compose up -d postgres
    ```
 
 2. Check the status. Wait until the column `STATUS` shows `healthy`. That is the health check of the service passing:
@@ -110,7 +147,7 @@ PostgreSQL runs in a container, described in `docker-compose.yml` in the root fo
    docker compose exec postgres psql -U apprentice-clock -d apprentice-clock
    ```
 
-4. Stop the database. The data stays in the named volume `apprentice-clock_postgresql`, so it is still there after the next `docker compose up -d`:
+4. Stop the database. The data stays in the named volume `apprentice-clock_postgresql`, so it is still there after the next start:
 
    ```bash
    docker compose down
@@ -126,7 +163,7 @@ Port 5433 on your computer is mapped to port 5432 in the container. That is why 
 
 ## Configure the backend
 
-The backend reads its settings from environment variables, or from the file `backend/.env`. Right now there is one setting, `DATABASE_URL`, the address of the database.
+The backend reads its settings from environment variables, or from the file `backend/.env`. The settings are `DATABASE_URL` (the address of the database), `SECRET_KEY` (signs the login tokens) and `TOKEN_EXPIRATION_DAYS`.
 
 1. Go to the backend folder and copy the example file. `.env.example` is committed to Git, `.env` is ignored by Git, so your own values never end up in the repository:
 
@@ -179,35 +216,3 @@ The tables of the database are created and changed only through migrations, neve
    Be careful: a downgrade that drops a table or a column deletes the data in it for good. Use it on your own computer, not on a database with real data. To fix a mistake there, write a new migration instead.
 
 5. The migration files are generated and use the old style of Python typing. That is why `ruff` ignores some rules in `backend/migrations/`, and why you run `uv run ruff format .` after generating a migration.
-
-## Run it in Docker
-
-The backend also runs as a container. You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), and it must be running.
-
-1. Go to the backend folder:
-
-   ```bash
-   cd backend
-   ```
-
-2. Build the image. The option `-t` gives it a name, and the dot at the end is the folder with the `Dockerfile`:
-
-   ```bash
-   docker build -t apprentice-clock-backend .
-   ```
-
-3. Start a container from the image. The option `-p` maps port 8000 on your computer to port 8000 in the container, and `--rm` removes the container when it stops:
-
-   ```bash
-   docker run --rm -p 8000:8000 apprentice-clock-backend
-   ```
-
-4. In a second terminal, call the health check. It should answer with `{"status":"ok"}`:
-
-   ```bash
-   curl -i http://localhost:8000/api/v1/health
-   ```
-
-5. Stop the container with `Ctrl + C` in the first terminal.
-
-If port 8000 is already in use, for example by `uv run fastapi dev`, stop that server first or choose another port on your computer, such as `-p 9000:8000`. Then call `http://localhost:9000/api/v1/health`.
