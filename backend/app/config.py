@@ -8,6 +8,11 @@ class Settings(BaseSettings):
     database_url: str
     secret_key: str
     token_expiration_days: int
+    cors_origins: str
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 class AppState(BaseModel):
