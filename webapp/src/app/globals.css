@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
+/*
+  Colours of the design (direction B, see design/prototypes/b-practical.html).
+  The variables below hold the values. Light mode is the default,
+  dark mode replaces them when the system is set to dark.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --page: #f1f4f9;
+  --panel: #ffffff;
+  --text: #0c2145;
+  --muted: #46587a;
+  --band: #14305f;
+  --accent: #173b7a;
+  --sun: #e3b93b;
+  --line: #c3cfe3;
+  --border: #667a9f;
+  --focus: #0c2145;
+  --error: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page: #0a1426;
+    --panel: #101d38;
+    --text: #e8eef9;
+    --muted: #9aaccb;
+    --band: #102a55;
+    --accent: #9cc0ff;
+    --line: #243b69;
+    --border: #5673ad;
+    --focus: #e3b93b;
+    --error: #ff9a94;
   }
 }
 
+/*
+  This block makes Tailwind know the names. --color-page gives the classes
+  bg-page, text-page, border-page, and so on.
+*/
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-band: var(--band);
+  --color-accent: var(--accent);
+  --color-sun: var(--sun);
+  --color-line: var(--line);
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  /* Same in light and dark, so they are plain values and not variables above. */
+  --color-on-band: #ffffff;
+  --color-on-sun: #0c2145;
+
+  --font-sans: var(--font-figtree);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--text);
 }
