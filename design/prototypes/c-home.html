@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apprentice Clock: direction C, Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Direction C, "Home". Green, reports as tiles. Light and dark follow the system setting. */
+    :root { --font-c: "IBM Plex Sans"; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .dc {
+      --bg: #f7f6f3;
+      --tile: #ffffff;
+      --line: #dad8d0;
+      --text: #22302c;
+      --muted: #5a6b65;
+      --accent: #1f4a40;
+      --on-accent: #ffffff;
+      --sage: #dce6dd;
+      --oak: #85633c;
+
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-c), system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .dc {
+        --bg: #101d1a;
+        --tile: #1a2b27;
+        --line: #2b413b;
+        --text: #e9efec;
+        --muted: #9db3ab;
+        --accent: #a9c9b4;
+        --on-accent: #101d1a;
+        --sage: #1f332d;
+        --oak: #d2ae87;
+      }
+    }
+
+    .dc-switch {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.5rem clamp(1.25rem, 5vw, 4rem);
+      background: var(--sage);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .dc-switch a { color: inherit; }
+
+    .dc-screen {
+      min-height: 100vh;
+      padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+    }
+
+    .dc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 60rem;
+      margin: 0 auto 4rem;
+    }
+
+    .dc-brand { font-size: 1.2rem; font-weight: 600; }
+    .dc-link { color: var(--text); text-underline-offset: 0.3em; }
+
+    .dc-hero,
+    .dc-column { max-width: 60rem; margin: 0 auto; }
+
+    .dc-title {
+      max-width: 16ch;
+      margin: 0;
+      font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .dc-lead { margin: 1.25rem 0 2rem; color: var(--muted); font-size: 1.2rem; }
+
+    .dc-button {
+      display: inline-block;
+      padding: 0.85rem 1.6rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .dc-button:hover { opacity: 0.88; }
+
+    .dc :is(a, button, input, textarea):focus-visible {
+      outline: 3px solid var(--oak);
+      outline-offset: 3px;
+    }
+
+    .dc-tiles,
+    .dc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 1rem;
+      margin: 3.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dc-tile {
+      display: grid;
+      gap: 0.25rem;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--tile);
+    }
+
+    .dc-tile-link { color: var(--text); text-decoration: none; }
+    .dc-tile-link:hover { border-color: var(--accent); }
+
+    .dc-date {
+      margin: 0;
+      color: var(--oak);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dc-column { max-width: 40rem; }
+
+    .dc-heading { margin: 0 0 1.5rem; font-size: 2.25rem; font-weight: 500; }
+    .dc-heading-small { margin-top: 3.5rem; font-size: 1.5rem; }
+
+    .dc-open {
+      gap: 0.5rem;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+    }
+
+    .dc-open label { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+    .dc-open input,
+    .dc-open textarea {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .dc-open .dc-button { justify-self: start; margin-top: 1rem; }
+
+    .dc-grid { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="dc">
+    <nav class="dc-switch" aria-label="Screens of this prototype">
+      <a href="#landing">Landing</a>
+      <a href="#home">App home</a>
+    </nav>
+
+    <section id="landing" class="dc-screen">
+      <header class="dc-header">
+        <span class="dc-brand">Apprentice Clock</span>
+        <a class="dc-link" href="#">Log in</a>
+      </header>
+      <div class="dc-hero">
+        <h1 class="dc-title">One short report a day.</h1>
+        <p class="dc-lead">Write what you did today. Your training log stays up to date.</p>
+        <a class="dc-button" href="#">Create account</a>
+        <ul class="dc-tiles" aria-label="Example reports">
+          <li class="dc-tile"><span class="dc-date">Wed 2 Dec</span><span>Tests for the CORS settings</span></li>
+          <li class="dc-tile"><span class="dc-date">Tue 1 Dec</span><span>Docker Compose with live reload</span></li>
+          <li class="dc-tile"><span class="dc-date">Mon 30 Nov</span><span>Set up the webapp</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="home" class="dc-screen">
+      <header class="dc-header">
+        <span class="dc-brand">Apprentice Clock</span>
+        <a class="dc-link" href="#">Account</a>
+      </header>
+      <div class="dc-column">
+        <h2 class="dc-heading">Today's report</h2>
+        <form class="dc-tile dc-open">
+          <p class="dc-date">Thursday 3 December</p>
+          <label for="c-title">Title</label>
+          <input id="c-title" type="text" placeholder="Health check">
+          <label for="c-text">What did you do today?</label>
+          <textarea id="c-text" rows="5"></textarea>
+          <button class="dc-button" type="button">Save report</button>
+        </form>
+
+        <h2 class="dc-heading dc-heading-small">Earlier reports</h2>
+        <ul class="dc-grid">
+          <li><a class="dc-tile dc-tile-link" href="#"><span class="dc-date">Wed 2 Dec</span><span>Tests for the CORS settings</span></a></li>
+          <li><a class="dc-tile dc-tile-link" href="#"><span class="dc-date">Tue 1 Dec</span><span>Docker Compose with live reload</span></a></li>
+          <li><a class="dc-tile dc-tile-link" href="#"><span class="dc-date">Mon 30 Nov</span><span>Set up the webapp</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
