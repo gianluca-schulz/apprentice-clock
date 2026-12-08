@@ -1,31 +1,45 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// The blue band at the top of every screen of the app.
-// "children" is an optional line below the name, for example "Today: Thursday 3 December".
+type BandLink = { href: string; label: string };
+
+// The blue band at the top of every screen.
+// - link: the link on the right. Default is "Account". Use null for no link.
+// - tall: more space below, for the landing page where the headline sits in the band.
+// - children: whatever goes below the name, for example "Today: Thursday 3 December".
 // The band is dark blue in light and in dark mode, so the focus outline inside it is always yellow.
-export function AppBand({ children }: { children?: ReactNode }) {
+export function AppBand({
+  link = { href: "/account", label: "Account" },
+  tall = false,
+  children,
+}: {
+  link?: BandLink | null;
+  tall?: boolean;
+  children?: ReactNode;
+}) {
   return (
-    <header className="bg-band px-6 py-5 text-on-band **:focus-visible:outline-sun! sm:px-10">
+    <header
+      className={`bg-band px-6 text-on-band **:focus-visible:outline-sun! sm:px-10 ${
+        tall ? "pt-5 pb-14" : "py-5"
+      }`}
+    >
       <div className="mx-auto flex max-w-4xl items-center justify-between">
         <Link
           href="/"
-          className="rounded-md font-bold focus-visible:outline-3 focus-visible:outline-offset-3"
+          className="rounded-lg font-bold focus-visible:outline-3 focus-visible:outline-offset-3"
         >
           Apprentice Clock
         </Link>
-        <Link
-          href="/account"
-          className="rounded-md font-semibold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3"
-        >
-          Account
-        </Link>
+        {link && (
+          <Link
+            href={link.href}
+            className="rounded-lg font-semibold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3"
+          >
+            {link.label}
+          </Link>
+        )}
       </div>
-      {children && (
-        <div className="mx-auto mt-6 max-w-4xl text-lg font-semibold">
-          {children}
-        </div>
-      )}
+      {children && <div className="mx-auto mt-6 max-w-4xl">{children}</div>}
     </header>
   );
 }
