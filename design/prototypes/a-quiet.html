@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apprentice Clock: direction A, Quiet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Direction A, "Quiet". One narrow column, hairlines, one green. Light and dark follow the system setting. */
+    :root { --font-a: "Hanken Grotesk"; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .da {
+      --bg: #e8ecea;
+      --panel: #ffffff;
+      --line: #aeb9b5;
+      --text: #0f1816;
+      --muted: #45524f;
+      --accent: #2c5d49;
+      --on-accent: #ffffff;
+      --mark: #8a5a00;
+
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-a), system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .da {
+        --bg: #0f1514;
+        --panel: #19221f;
+        --line: #3a4b47;
+        --text: #f1f5f4;
+        --muted: #aebdb9;
+        --accent: #8fd0b0;
+        --on-accent: #0f1514;
+        --mark: #e3b04b;
+      }
+    }
+
+    .da-switch {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.5rem clamp(1.25rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .da-switch a { color: inherit; }
+
+    .da-screen {
+      min-height: 100vh;
+      padding: 1.5rem clamp(1.25rem, 6vw, 5rem) 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .da-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 64rem;
+      margin: 0 auto 6rem;
+    }
+
+    .da-brand { font-weight: 500; letter-spacing: 0.01em; }
+    .da-link { color: var(--text); text-underline-offset: 0.3em; }
+
+    .da-hero,
+    .da-column { max-width: 64rem; margin: 0 auto; }
+
+    .da-hero { padding-top: 4vh; }
+
+    .da-title {
+      max-width: 14ch;
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .da-lead {
+      max-width: 34ch;
+      margin: 2rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
+    .da-button {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--accent);
+      border-radius: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      font: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .da-button:hover { background: transparent; color: var(--accent); }
+
+    .da :is(a, button, input, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .da-column { max-width: 36rem; }
+
+    .da-date { margin: 0; color: var(--mark); font-weight: 500; }
+
+    .da-heading {
+      margin: 0.25rem 0 2rem;
+      font-size: 2.25rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .da-heading-small { margin-top: 4rem; font-size: 1.4rem; }
+
+    .da-form { display: grid; gap: 0.5rem; }
+
+    .da-form label { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+
+    .da-form input,
+    .da-form textarea {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .da-form .da-button { justify-self: start; margin-top: 1.25rem; }
+
+    .da-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .da-list a {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .da-list a:hover { color: var(--accent); }
+
+    .da-list-date {
+      flex: 0 0 8rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 40rem) {
+      .da-header { margin-bottom: 3rem; }
+      .da-list a { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="da">
+    <nav class="da-switch" aria-label="Screens of this prototype">
+      <a href="#landing">Landing</a>
+      <a href="#home">App home</a>
+    </nav>
+
+    <section id="landing" class="da-screen">
+      <header class="da-header">
+        <span class="da-brand">Apprentice Clock</span>
+        <a class="da-link" href="#">Log in</a>
+      </header>
+      <div class="da-hero">
+        <h1 class="da-title">One short report a day.</h1>
+        <p class="da-lead">Write what you did today. Your training log stays up to date, and nothing piles up.</p>
+        <a class="da-button" href="#">Create account</a>
+      </div>
+    </section>
+
+    <section id="home" class="da-screen">
+      <header class="da-header">
+        <span class="da-brand">Apprentice Clock</span>
+        <a class="da-link" href="#">Account</a>
+      </header>
+      <div class="da-column">
+        <p class="da-date">Thursday 3 December</p>
+        <h2 class="da-heading">Today's report</h2>
+        <form class="da-form">
+          <label for="a-title">Title</label>
+          <input id="a-title" type="text" placeholder="Health check">
+          <label for="a-text">What did you do today?</label>
+          <textarea id="a-text" rows="5"></textarea>
+          <button class="da-button" type="button">Save report</button>
+        </form>
+
+        <h2 class="da-heading da-heading-small">Earlier reports</h2>
+        <ul class="da-list">
+          <li><a href="#"><span class="da-list-date">Wed 2 Dec</span><span>Tests for the CORS settings</span></a></li>
+          <li><a href="#"><span class="da-list-date">Tue 1 Dec</span><span>Docker Compose with live reload</span></a></li>
+          <li><a href="#"><span class="da-list-date">Mon 30 Nov</span><span>Set up the webapp</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

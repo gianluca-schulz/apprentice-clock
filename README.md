@@ -1,21 +1,25 @@
 # Apprentice Clock
 
-A web application for tracking apprentices' work hours. It requires the user to write a daily report for their training log before clocking out.
+A web application for apprentices to keep their training log: one short report for every working day. Time tracking (clock-in and clock-out) is planned and comes later, see "Plan".
 
 ## Problem
 
-Daily reports are easy to forget. Often nobody checks them right away, so apprentices end up writing the reports for several missing weeks at once. Apprentice Clock makes the report a condition for clocking out, so the training log stays up to date.
+Daily reports are easy to forget. Often nobody checks them right away, so apprentices end up writing the reports for several missing weeks at once. Apprentice Clock makes writing the report a small, daily step, and later a condition for clocking out, so the training log stays up to date.
 
 ## Who it is for
 
-- **Apprentices**, who have to clock in and out anyway and no longer need to remember the reports separately.
+- **Apprentices**, who have to write a training log and want to keep it up to date without remembering it separately.
 
-## Features (first version)
+## Plan
 
-- Sign-up and login
-- Clock-in and clock-out functions
-- A required daily report before clocking out
-- Download of the written reports
+The product is built in steps. Each step is useful on its own.
+
+| Step | What the product does | State |
+| --- | --- | --- |
+| 1. Daily reports | Sign up and log in. Write, list, read, change and delete the reports of the user. One report per day, with a title and a description. | Backend done, webapp in progress |
+| 2. Time tracking | Clock in and clock out, as its own table, not yet linked to the reports. | Planned |
+| 3. Report before clock-out | Clocking out needs a report for that day. | Planned |
+| 4. Download | Download of the written reports. | Planned |
 
 ## Out of scope for now
 
@@ -31,13 +35,12 @@ Daily reports are easy to forget. Often nobody checks them right away, so appren
 
 ## Data
 
-The data is stored in a database. Each entry has these fixed fields:
+The data is stored in a PostgreSQL database. The tables and the decisions behind them are in [`docs/data-model.md`](docs/data-model.md). In short:
 
-- Entry ID
-- Clock-in
-- Clock-out
-- User ID
-- Daily report
+- **users**: a person with an email and a password hash
+- **reports**: one row per user and day, with a date, a title and a description. A user has at most one report per day.
+
+Time tracking will be added later as its own table, connected to the reports through the user and the date.
 
 ## Run everything
 
