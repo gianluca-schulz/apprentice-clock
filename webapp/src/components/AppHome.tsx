@@ -15,22 +15,25 @@ type AppHomeProps = {
 export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) {
   return (
     <>
-      <p className="text-muted">{dateText}</p>
-      <h1 className="mt-1 text-3xl font-bold">Today</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-muted">{dateText}</p>
+          <h1 className="mt-1 text-3xl font-bold">Today</h1>
+        </div>
+        {/* The main action sits at the top, next to the heading. Hidden once today's report is written. */}
+        {!todayTitle && (
+          <ButtonLink href="/app/reports/new">Write today&apos;s report</ButtonLink>
+        )}
+      </div>
 
-      <section className="mt-6 rounded-xl border-2 border-border bg-panel p-6">
+      <section className="mt-8 rounded-xl border-2 border-border bg-panel p-6">
         <h2 className="text-xl font-bold">Today&apos;s report</h2>
         {todayTitle ? (
           <p className="mt-2">You wrote: {todayTitle}</p>
         ) : (
-          <>
-            <p className="mt-2 text-muted">
-              You haven&apos;t written today&apos;s report yet.
-            </p>
-            <ButtonLink href="/app/reports/new" className="mt-4">
-              Write today&apos;s report
-            </ButtonLink>
-          </>
+          <p className="mt-2 text-muted">
+            You haven&apos;t written today&apos;s report yet.
+          </p>
         )}
       </section>
 

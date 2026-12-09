@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 
-// The navbar: the strip at the top of every page. It is rendered once, in the root layout.
-// For now it shows the links for people who are not logged in. Later it shows
-// other links (for example "Reports" and "Account") when someone is logged in.
+// The navbar: the strip at the top of the public pages (landing page, log in, sign up, status).
+// It is rendered once, in the (site) layout. Inside the app, the app bar takes its place.
 // The navbar is dark blue in light and in dark mode, so the focus outline inside it is always yellow.
 export function Navbar() {
   return (
