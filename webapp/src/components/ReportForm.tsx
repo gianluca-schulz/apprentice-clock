@@ -7,6 +7,10 @@ type ReportFormProps = ComponentProps<"form"> & {
   status?: "idle" | "loading";
   error?: string;
   fieldErrors?: { title?: string; description?: string };
+  // Start values, for editing a report that exists already.
+  defaultValues?: { title: string; description: string };
+  submitLabel?: string;
+  loadingLabel?: string;
 };
 
 // Only the look of the form for a daily report. It does not send anything.
@@ -15,21 +19,30 @@ export function ReportForm({
   status = "idle",
   error,
   fieldErrors,
+  defaultValues,
+  submitLabel = "Save report",
+  loadingLabel = "Saving...",
   ...props
 }: ReportFormProps) {
   const loading = status === "loading";
   return (
     <form {...props} className="grid gap-6">
       {error && <FormMessage>{error}</FormMessage>}
-      <Field label="Title" name="title" error={fieldErrors?.title} />
+      <Field
+        label="Title"
+        name="title"
+        defaultValue={defaultValues?.title}
+        error={fieldErrors?.title}
+      />
       <TextAreaField
-        label="What did you do today?"
+        label="What did you do?"
         name="description"
         hint="A few sentences are enough."
+        defaultValue={defaultValues?.description}
         error={fieldErrors?.description}
       />
       <Button type="submit" disabled={loading}>
-        {loading ? "Saving..." : "Save report"}
+        {loading ? loadingLabel : submitLabel}
       </Button>
     </form>
   );
