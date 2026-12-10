@@ -5,7 +5,7 @@ import type { ComponentProps, ReactNode } from "react";
 // so the error also has text (and the text starts with "Error:").
 function controlStyles(hasError: boolean) {
   return (
-    "w-full rounded-md border-2 bg-panel px-4 py-3 text-text placeholder:text-muted " +
+    "w-full rounded-xl border-2 bg-panel px-4 py-3 text-text placeholder:text-muted " +
     "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus " +
     (hasError ? "border-error" : "border-border")
   );
