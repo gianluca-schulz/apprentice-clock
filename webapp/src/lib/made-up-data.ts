@@ -19,14 +19,33 @@ export const madeUpErrors = {
 // "Today" for the app screens. In the real app, the date comes from the browser.
 export const madeUpToday = "Thursday 3 December";
 
-// Earlier reports, newest first.
 export type MadeUpReport = { id: string; date: string; title: string };
 
-export const madeUpReports: MadeUpReport[] = [
-  { id: "1", date: "Wed 2 Dec", title: "Tests for the CORS settings" },
-  { id: "2", date: "Tue 1 Dec", title: "Docker Compose with live reload" },
-  { id: "3", date: "Mon 30 Nov", title: "Set up the webapp" },
+// All reports, newest first, grouped by month (for the list of reports).
+export const madeUpReportGroups: { month: string; reports: MadeUpReport[] }[] = [
+  {
+    month: "December 2026",
+    reports: [
+      { id: "1", date: "Wed 2 Dec", title: "Tests for the CORS settings" },
+      { id: "2", date: "Tue 1 Dec", title: "Docker Compose with live reload" },
+    ],
+  },
+  {
+    month: "November 2026",
+    reports: [
+      { id: "3", date: "Mon 30 Nov", title: "Set up the webapp" },
+      { id: "4", date: "Fri 27 Nov", title: "Registration and login in the backend" },
+      { id: "5", date: "Thu 26 Nov", title: "Password hashing with bcrypt" },
+      { id: "6", date: "Wed 25 Nov", title: "Database models and migrations" },
+      { id: "7", date: "Tue 24 Nov", title: "First FastAPI endpoints" },
+    ],
+  },
 ];
+
+// The latest three reports, for the app home. They come from the groups above, so the data exists once.
+export const madeUpReports: MadeUpReport[] = madeUpReportGroups
+  .flatMap((group) => group.reports)
+  .slice(0, 3);
 
 // The steps under "How it works" on the landing page.
 export const howItWorks = [
