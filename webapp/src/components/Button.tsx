@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "danger";
 type Size = "md" | "sm";
 
 // Shared by the button and the link that looks like a button.
@@ -14,6 +14,8 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "border-transparent bg-sun text-on-sun hover:brightness-95",
   secondary: "border-border bg-transparent text-text hover:border-accent",
+  // For actions that cannot be undone, like deleting.
+  danger: "border-error bg-transparent text-error hover:brightness-90",
 };
 
 // "sm" is for tight places like the navbar.

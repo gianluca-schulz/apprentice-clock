@@ -108,6 +108,11 @@ export function groupByMonth(reports: MadeUpReport[]): MadeUpReportGroup[] {
 // All reports, grouped by month (for the list of reports).
 export const madeUpReportGroups: MadeUpReportGroup[] = groupByMonth(madeUpAllReports);
 
+// Finds one report by its id. The real API call (GET /reports/{id}) replaces this later.
+export function getMadeUpReport(id: string): MadeUpReport | undefined {
+  return madeUpAllReports.find((report) => report.id === id);
+}
+
 // The latest three reports, for the app home. They come from the groups above, so the data exists once.
 export const madeUpReports: MadeUpReport[] = madeUpReportGroups
   .flatMap((group) => group.reports)
