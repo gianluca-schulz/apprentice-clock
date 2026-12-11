@@ -94,3 +94,28 @@ export function TextAreaField({
     </FieldShell>
   );
 }
+
+// A drop-down list. The options (<option>) are the children.
+export function SelectField({
+  label,
+  hint,
+  error,
+  className = "",
+  children,
+  ...props
+}: FieldTexts & ComponentProps<"select">) {
+  const id = useId();
+  return (
+    <FieldShell id={id} label={label} hint={hint} error={error}>
+      <select
+        id={id}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error)}
+        className={`${controlStyles(Boolean(error))} ${className}`}
+        {...props}
+      >
+        {children}
+      </select>
+    </FieldShell>
+  );
+}

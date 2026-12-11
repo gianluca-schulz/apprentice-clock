@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { Field, TextAreaField } from "@/components/Field";
 import { FormMessage } from "@/components/FormMessage";
@@ -9,6 +9,8 @@ type ReportFormProps = ComponentProps<"form"> & {
   fieldErrors?: { title?: string; description?: string };
   // Start values, for editing a report that exists already.
   defaultValues?: { title: string; description: string };
+  // Extra fields above the title, for example the day to choose when creating a report for a past day.
+  topFields?: ReactNode;
   submitLabel?: string;
   loadingLabel?: string;
 };
@@ -20,6 +22,7 @@ export function ReportForm({
   error,
   fieldErrors,
   defaultValues,
+  topFields,
   submitLabel = "Save report",
   loadingLabel = "Saving...",
   ...props
@@ -28,6 +31,7 @@ export function ReportForm({
   return (
     <form {...props} className="grid gap-6">
       {error && <FormMessage>{error}</FormMessage>}
+      {topFields}
       <Field
         label="Title"
         name="title"
