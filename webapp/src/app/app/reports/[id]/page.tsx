@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { DeleteReport } from "@/components/DeleteReport";
 import { ReportForm } from "@/components/ReportForm";
+import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { getMadeUpReport } from "@/lib/made-up-data";
 
 // [id] in the folder name is a dynamic segment: for /app/reports/3 the id is "3".
@@ -15,19 +16,18 @@ export default async function EditReportPage({
 
   return (
     <>
-      <Link
-        href="/app/reports"
-        className="inline-block rounded-lg text-muted underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
-      >
-        Back to reports
-      </Link>
+      <Breadcrumb
+        items={[{ label: "Reports", href: "/app/reports" }, { label: "Edit report" }]}
+      />
       <p className="mt-6 text-muted">{report.date}</p>
       <h1 className="mt-1 text-3xl font-bold">Edit report</h1>
       <div className="mt-8">
-        <ReportForm
-          defaultValues={{ title: report.title, description: report.description }}
-          submitLabel="Save changes"
-        />
+        <UnsavedChangesGuard>
+          <ReportForm
+            defaultValues={{ title: report.title, description: report.description }}
+            submitLabel="Save changes"
+          />
+        </UnsavedChangesGuard>
       </div>
       <div className="mt-12 border-t-2 border-line pt-8">
         <DeleteReport />
