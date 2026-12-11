@@ -36,6 +36,8 @@ export type MadeUpReport = {
   year: number;
   // 1 = January, 12 = December.
   month: number;
+  // The day of the month.
+  day: number;
 };
 
 export type MadeUpReportGroup = { month: string; reports: MadeUpReport[] };
@@ -82,6 +84,7 @@ function makeReports(): MadeUpReport[] {
           description: `Worked on: ${title.toLowerCase()}. Wrote down what I learned and what is still open.`,
           year: day.getUTCFullYear(),
           month: day.getUTCMonth() + 1,
+          day: day.getUTCDate(),
         });
       }
     }
@@ -92,6 +95,25 @@ function makeReports(): MadeUpReport[] {
 
 // Every report, newest first.
 export const madeUpAllReports: MadeUpReport[] = makeReports();
+
+// The days of the last 30 days (before today) that have no report yet, newest first.
+// The person can choose one of them to write a report for a past day.
+export const madeUpFreeDays: { value: string; label: string }[] = (() => {
+  const reported = new Set(madeUpAllReports.map((r) => `${r.year}-${r.month}-${r.day}`));
+  const days: { value: string; label: string }[] = [];
+  const day = new Date(Date.UTC(2026, 11, 2));
+  for (let i = 0; i < 30; i++) {
+    const key = `${day.getUTCFullYear()}-${day.getUTCMonth() + 1}-${day.getUTCDate()}`;
+    if (!reported.has(key)) {
+      days.push({
+        value: day.toISOString().slice(0, 10),
+        label: `${weekdayShort[day.getUTCDay()]} ${day.getUTCDate()} ${monthShort[day.getUTCMonth()]}`,
+      });
+    }
+    day.setUTCDate(day.getUTCDate() - 1);
+  }
+  return days;
+})();
 
 // Years and months that have at least one report, for the filter.
 export const madeUpYears = [...new Set(madeUpAllReports.map((report) => report.year))];
