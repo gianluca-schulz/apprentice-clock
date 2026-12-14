@@ -96,29 +96,31 @@ function makeReports(): MadeUpReport[] {
 // Every report, newest first.
 export const madeUpAllReports: MadeUpReport[] = makeReports();
 
-// The days of the last 30 days (before today) that have no report yet, newest first.
-// The person can choose one of them to write a report for a past day.
-export const madeUpFreeDays: { value: string; label: string }[] = (() => {
-  const reported = new Set(madeUpAllReports.map((r) => `${r.year}-${r.month}-${r.day}`));
-  const days: { value: string; label: string }[] = [];
+// The day of a report as text like "2026-12-02", the same format the calendar uses (see dates.ts).
+export function reportDay(report: MadeUpReport): string {
+  const month = String(report.month).padStart(2, "0");
+  const day = String(report.day).padStart(2, "0");
+  return `${report.year}-${month}-${day}`;
+}
+
+// Every day that has a report. The calendar on the create screen greys these days out.
+export const madeUpReportedDays: string[] = madeUpAllReports.map(reportDay);
+
+// A report for a past day can be written for the last 30 days before today (made-up "today" is 3 December).
+export const madeUpCreatableDays = { first: "2026-11-03", last: "2026-12-02" };
+
+// The days in that range that have no report yet, newest first.
+export const madeUpFreeDays: string[] = (() => {
+  const reported = new Set(madeUpReportedDays);
+  const days: string[] = [];
   const day = new Date(Date.UTC(2026, 11, 2));
   for (let i = 0; i < 30; i++) {
-    const key = `${day.getUTCFullYear()}-${day.getUTCMonth() + 1}-${day.getUTCDate()}`;
-    if (!reported.has(key)) {
-      days.push({
-        value: day.toISOString().slice(0, 10),
-        label: `${weekdayShort[day.getUTCDay()]} ${day.getUTCDate()} ${monthShort[day.getUTCMonth()]}`,
-      });
-    }
+    const text = day.toISOString().slice(0, 10);
+    if (!reported.has(text)) days.push(text);
     day.setUTCDate(day.getUTCDate() - 1);
   }
   return days;
 })();
-
-// Years and months that have at least one report, for the filter.
-export const madeUpYears = [...new Set(madeUpAllReports.map((report) => report.year))];
-
-export const monthOptions = monthNames.map((name, index) => ({ value: index + 1, name }));
 
 // Groups reports (newest first) by month, for example "December 2026".
 // The real grouping comes later, from the real dates of the reports.

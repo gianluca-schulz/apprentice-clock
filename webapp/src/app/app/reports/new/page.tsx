@@ -1,9 +1,13 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ButtonLink } from "@/components/Button";
-import { SelectField } from "@/components/Field";
+import { DayField } from "@/components/DayField";
 import { ReportForm } from "@/components/ReportForm";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
-import { madeUpFreeDays } from "@/lib/made-up-data";
+import {
+  madeUpCreatableDays,
+  madeUpFreeDays,
+  madeUpReportedDays,
+} from "@/lib/made-up-data";
 
 // Create report: write a report for a day in the past that has no report yet.
 // Today's report is a separate screen (/app/reports/today).
@@ -32,17 +36,15 @@ export default function CreateReportPage() {
           <UnsavedChangesGuard>
             <ReportForm
               topFields={
-                <SelectField
-                  label="Day"
+                <DayField
                   name="date"
-                  hint="Only days without a report are listed."
-                >
-                  {madeUpFreeDays.map((day) => (
-                    <option key={day.value} value={day.value}>
-                      {day.label}
-                    </option>
-                  ))}
-                </SelectField>
+                  label="Day"
+                  hint="Days that already have a report are greyed out."
+                  defaultValue={madeUpFreeDays[0]}
+                  firstDay={madeUpCreatableDays.first}
+                  lastDay={madeUpCreatableDays.last}
+                  disabledDays={madeUpReportedDays}
+                />
               }
             />
           </UnsavedChangesGuard>
