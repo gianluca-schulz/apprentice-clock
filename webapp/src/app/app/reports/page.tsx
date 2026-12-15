@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { ReportFilter } from "@/components/ReportFilter";
 import { ReportList } from "@/components/ReportList";
-import { groupByMonth, madeUpAllReports, madeUpYears } from "@/lib/made-up-data";
+import { fromDayText } from "@/lib/dates";
+import { groupByMonth, madeUpAllReports, reportDay } from "@/lib/made-up-data";
 
-// Turns "2026" or "11" from the URL into a number. Anything else means "no filter".
-function toNumber(value: string | string[] | undefined) {
-  const number = typeof value === "string" ? Number(value) : NaN;
-  return Number.isInteger(number) && number > 0 ? number : undefined;
+// Takes a day like "2026-11-30" from the URL. Anything that is not a real day means "no filter".
+function toDay(value: string | string[] | undefined) {
+  return typeof value === "string" && fromDayText(value) ? value : undefined;
 }
 
 // The page reads the filter from the URL (searchParams). That is only known when someone visits,
@@ -17,21 +17,22 @@ async function Reports({
   searchParams: PageProps<"/app/reports">["searchParams"];
 }) {
   const params = await searchParams;
-  const year = toNumber(params.year);
-  const month = toNumber(params.month);
+  const from = toDay(params.from);
+  const to = toDay(params.to);
 
   // Made-up filtering. The real filtering is done by the backend later.
-  const reports = madeUpAllReports.filter(
-    (report) =>
-      (!year || report.year === year) && (!month || report.month === month),
-  );
+  // Days are text like "2026-11-30", so comparing them as text works.
+  const reports = madeUpAllReports.filter((report) => {
+    const day = reportDay(report);
+    return (!from || day >= from) && (!to || day <= to);
+  });
 
   return (
     <ReportList
-      key={`${year}-${month}`}
+      key={`${from}-${to}`}
       groups={groupByMonth(reports)}
-      filter={<ReportFilter years={madeUpYears} year={year} month={month} />}
-      filtered={Boolean(year || month)}
+      filter={<ReportFilter from={from} to={to} />}
+      filtered={Boolean(from || to)}
     />
   );
 }

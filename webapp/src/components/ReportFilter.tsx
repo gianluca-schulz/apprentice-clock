@@ -1,62 +1,65 @@
-import { ButtonLink, Button } from "@/components/Button";
-import { monthOptions } from "@/lib/made-up-data";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { DayPicker } from "react-day-picker";
+import type { DateRange } from "react-day-picker";
+import { ButtonLink } from "@/components/Button";
+import { DatePopover } from "@/components/DatePopover";
+import { formatDay, fromDayText, toDayText } from "@/lib/dates";
 
 type ReportFilterProps = {
-  // The years that have reports, for the year select.
-  years: number[];
-  // The current choice (from the URL). Empty means "all".
-  year?: number;
-  month?: number;
+  // The current choice (from the URL), as text like "2026-11-03". Empty means "no filter".
+  from?: string;
+  to?: string;
 };
 
-const selectClass =
-  "rounded-xl border-2 border-border bg-panel px-4 py-2 text-text " +
-  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus";
+// The filter above the list: one calendar popup to choose a period.
+// As soon as both ends of the period are chosen, the URL changes (for example
+// /app/reports?from=2026-11-03&to=2026-11-30) and the page shows the matching reports.
+// The URL holds the choice, so the page can be reloaded or shared.
+// It is a client component, because it remembers the choice (useState) and changes the URL (useRouter).
+export function ReportFilter({ from, to }: ReportFilterProps) {
+  const router = useRouter();
+  const [range, setRange] = useState<DateRange | undefined>(
+    from || to ? { from: fromDayText(from), to: fromDayText(to) } : undefined,
+  );
 
-// The filter above the list: year and month. It is a normal GET form, so the choice goes into the URL
-// (for example /app/reports?year=2026&month=11). No JavaScript is needed, and the page can be reloaded or shared.
-export function ReportFilter({ years, year, month }: ReportFilterProps) {
+  function summary() {
+    if (!range?.from) return "All reports";
+    const start = formatDay(toDayText(range.from));
+    // Only the first day is chosen so far: the person still has to click the last day.
+    return range.to ? `${start} – ${formatDay(toDayText(range.to))}` : `${start} – choose the last day`;
+  }
+
+  function onSelect(next: DateRange | undefined, close: () => void) {
+    setRange(next);
+    if (next?.from && next?.to) {
+      const query = new URLSearchParams({ from: toDayText(next.from), to: toDayText(next.to) });
+      router.push(`/app/reports?${query}`);
+      close();
+    }
+  }
+
   return (
-    <form
-      method="get"
-      action="/app/reports"
-      aria-label="Filter reports"
-      className="flex flex-wrap items-end gap-4"
-    >
-      <div className="grid gap-1">
-        <label htmlFor="filter-year" className="text-sm font-semibold">
-          Year
-        </label>
-        <select id="filter-year" name="year" defaultValue={year ?? ""} className={selectClass}>
-          <option value="">All years</option>
-          {years.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="grid gap-1">
-        <label htmlFor="filter-month" className="text-sm font-semibold">
-          Month
-        </label>
-        <select id="filter-month" name="month" defaultValue={month ?? ""} className={selectClass}>
-          <option value="">All months</option>
-          {monthOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.name}
-            </option>
-          ))}
-        </select>
-      </div>
-      <Button type="submit" variant="secondary" size="sm">
-        Apply
-      </Button>
-      {(year || month) && (
+    <div role="group" aria-label="Filter reports" className="flex flex-wrap items-end gap-4">
+      <DatePopover label="Period" summary={summary()}>
+        {(close) => (
+          <DayPicker
+            mode="range"
+            className="day-picker"
+            weekStartsOn={1}
+            selected={range}
+            defaultMonth={range?.from}
+            onSelect={(next) => onSelect(next, close)}
+          />
+        )}
+      </DatePopover>
+      {(from || to) && (
         <ButtonLink href="/app/reports" variant="secondary" size="sm">
           Clear filter
         </ButtonLink>
       )}
-    </form>
+    </div>
   );
 }

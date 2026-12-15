@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "react-day-picker/style.css";
 
 /*
   Colours of the design (direction B, see design/prototypes/b-practical.html).
@@ -61,4 +62,17 @@
 body {
   background: var(--page);
   color: var(--text);
+}
+
+/*
+  The calendar (react-day-picker). The library has its own variables, so we only point them
+  to our colours. The class day-picker is set on every calendar.
+*/
+.day-picker {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: var(--line);
+  --rdp-range_start-color: var(--panel);
+  --rdp-range_end-color: var(--panel);
+  --rdp-range_middle-color: var(--text);
+  --rdp-today-color: var(--text);
 }
