@@ -14,6 +14,15 @@ export const madeUpErrors = {
   reportDescription: "Write at least one sentence about your day.",
   saveFailed: "The report could not be saved. Try again.",
   loadFailed: "Could not load your reports.",
+  accountLoadFailed: "Could not load your account.",
+};
+
+// The person who is logged in, for the account screen. The real data comes from GET /auth/me.
+export const madeUpUser = {
+  firstName: "Gianluca",
+  lastName: "Schulz",
+  email: "gianluca@example.com",
+  memberSince: "27 November 2026",
 };
 
 // "Today" for the app screens. In the real app, the date comes from the browser.

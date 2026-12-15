@@ -20,6 +20,8 @@ export function AppBar() {
     },
   ];
 
+  const accountCurrent = pathname === "/app/account";
+
   const linkClass =
     "inline-block rounded-full px-4 py-1.5 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-offset-2";
 
@@ -49,7 +51,10 @@ export function AppBar() {
         ))}
         <Link
           href="/app/account"
-          className={`${linkClass} ml-auto underline underline-offset-4 hover:bg-on-band/10`}
+          aria-current={accountCurrent ? "page" : undefined}
+          className={`${linkClass} ml-auto ${
+            accountCurrent ? "bg-on-band/20" : "underline underline-offset-4 hover:bg-on-band/10"
+          }`}
         >
           Account
         </Link>
