@@ -23,7 +23,7 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
         </div>
         {/* The main action sits at the top, next to the heading. Hidden once today's report is written. */}
         {!todayTitle && (
-          <ButtonLink href="/app/reports/new">Write today&apos;s report</ButtonLink>
+          <ButtonLink href="/app/reports/today">Write today&apos;s report</ButtonLink>
         )}
       </div>
 
