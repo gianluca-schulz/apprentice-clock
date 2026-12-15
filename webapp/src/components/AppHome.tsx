@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/Button";
 import { FormMessage } from "@/components/FormMessage";
+import { ReportItem } from "@/components/ReportItem";
 import type { MadeUpReport } from "@/lib/made-up-data";
 
 type AppHomeProps = {
@@ -48,13 +49,7 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
         ) : (
           <ul className="mt-4 grid gap-3">
             {reports.map((report) => (
-              <li
-                key={report.id}
-                className="rounded-xl border-2 border-border bg-panel px-4 py-3"
-              >
-                <p className="text-sm font-semibold text-muted">{report.date}</p>
-                <p>{report.title}</p>
-              </li>
+              <ReportItem key={report.id} report={report} />
             ))}
           </ul>
         )}
