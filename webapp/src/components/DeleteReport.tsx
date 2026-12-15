@@ -1,8 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/Button";
 import { FormMessage } from "@/components/FormMessage";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type DeleteReportProps = {
   status?: "idle" | "loading";
@@ -11,40 +19,38 @@ type DeleteReportProps = {
   onDelete?: () => void;
 };
 
-// The delete area of the edit screen: a button, and after a click a question with a confirmation.
-// It is a client component, because it remembers if the question is open (useState).
+// The delete area of the edit screen: a button, and after a click a dialog with a confirmation.
+// It is a client component, because it remembers if the dialog is open (useState).
 export function DeleteReport({ status = "idle", error, onDelete }: DeleteReportProps) {
-  const [confirming, setConfirming] = useState(false);
-  const deleteButton = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   const loading = status === "loading";
 
-  function cancel() {
-    setConfirming(false);
-    // The "Delete report" button is created again, so focus it after React has drawn it.
-    setTimeout(() => deleteButton.current?.focus(), 0);
-  }
-
-  if (!confirming) {
-    return (
-      <Button ref={deleteButton} variant="danger" onClick={() => setConfirming(true)}>
+  return (
+    <>
+      <Button variant="danger" onClick={() => setOpen(true)}>
         Delete report
       </Button>
-    );
-  }
-
-  return (
-    <div role="group" aria-label="Confirm delete" className="grid gap-4">
-      {error && <FormMessage>{error}</FormMessage>}
-      <p className="font-semibold">Delete this report? This cannot be undone.</p>
-      <div className="flex flex-wrap gap-3">
-        <Button variant="danger" onClick={onDelete} disabled={loading}>
-          {loading ? "Deleting..." : "Yes, delete"}
-        </Button>
-        {/* Cancel is focused first: the safe choice. */}
-        <Button variant="secondary" onClick={cancel} disabled={loading} autoFocus>
-          Cancel
-        </Button>
-      </div>
-    </div>
+      {/* While the report is being deleted, the dialog cannot be closed. */}
+      <AlertDialog open={open} onOpenChange={(next) => !loading && setOpen(next)}>
+        <AlertDialogContent size="default" className="p-6 sm:max-w-md">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-xl font-bold">Delete this report?</AlertDialogTitle>
+            <AlertDialogDescription className="text-base">
+              This cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {error && <FormMessage>{error}</FormMessage>}
+          <AlertDialogFooter className="-mx-6 -mb-6 flex-col p-6 sm:flex-col sm:justify-start">
+            {/* Cancel is first, so it gets the focus: the safe choice. */}
+            <Button variant="secondary" className="w-full" onClick={() => setOpen(false)} disabled={loading}>
+              Cancel
+            </Button>
+            <Button variant="danger" className="w-full" onClick={onDelete} disabled={loading}>
+              {loading ? "Deleting..." : "Yes, delete"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

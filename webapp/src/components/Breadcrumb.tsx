@@ -22,7 +22,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
             {item.href ? (
               <Link
                 href={item.href}
-                className="rounded-lg text-muted-foreground underline underline-offset-4 hover:text-text focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+                className="rounded-md text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 {item.label}
               </Link>

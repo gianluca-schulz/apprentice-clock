@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/Button";
 export default function ReportNotFound() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Report not found</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Report not found</h1>
       <p className="mt-3 text-muted-foreground">
         This report does not exist, or it was deleted.
       </p>

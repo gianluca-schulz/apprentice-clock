@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button";
 import { FormMessage } from "@/components/FormMessage";
+import { Card, CardContent } from "@/components/ui/card";
 import { ReportFeed } from "@/components/ReportFeed";
 import type { MadeUpReportGroup } from "@/lib/made-up-data";
 
@@ -22,7 +23,7 @@ export function ReportList({ groups, filter, filtered = false, error, feedKey }:
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Reports</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Reports</h1>
         <ButtonLink href="/app/reports/new">Create report</ButtonLink>
       </div>
 
@@ -33,11 +34,15 @@ export function ReportList({ groups, filter, filtered = false, error, feedKey }:
           <FormMessage>{error}</FormMessage>
         </div>
       ) : groups.length === 0 ? (
-        <p className="mt-8 text-muted-foreground">
-          {filtered
-            ? "No reports in this period. Change the filter or clear it."
-            : "No reports yet. Write your first one."}
-        </p>
+        <Card className="mt-6">
+          <CardContent>
+            <p className="text-muted-foreground">
+              {filtered
+                ? "No reports in this period. Change the filter or clear it."
+                : "No reports yet. Write your first one."}
+            </p>
+          </CardContent>
+        </Card>
       ) : (
         <ReportFeed key={feedKey} groups={groups} />
       )}

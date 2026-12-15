@@ -2,6 +2,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ButtonLink } from "@/components/Button";
 import { DatePicker } from "@/components/DatePicker";
 import { ReportForm } from "@/components/ReportForm";
+import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import {
   madeUpCreatableDays,
@@ -20,7 +21,7 @@ export default function CreateReportPage() {
           { label: "Create report" },
         ]}
       />
-      <h1 className="mt-6 text-3xl font-bold">Create report</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">Create report</h1>
 
       {madeUpFreeDays.length === 0 ? (
         <>
@@ -32,7 +33,8 @@ export default function CreateReportPage() {
           </ButtonLink>
         </>
       ) : (
-        <div className="mt-8">
+        <Card className="mt-8">
+          <CardContent>
           <UnsavedChangesGuard>
             <ReportForm
               topFields={
@@ -49,7 +51,8 @@ export default function CreateReportPage() {
               }
             />
           </UnsavedChangesGuard>
-        </div>
+          </CardContent>
+        </Card>
       )}
     </>
   );
