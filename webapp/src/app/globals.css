@@ -15,7 +15,7 @@
   dark mode replaces the values when the system is set to dark.
 */
 :root {
-  --background: #e3e9f2;
+  --background: #d6dfec;
   --foreground: #0c2145;
   --card: #ffffff;
   --card-foreground: #0c2145;

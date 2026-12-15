@@ -1,6 +1,8 @@
 import { ButtonLink } from "@/components/Button";
 import { FormMessage } from "@/components/FormMessage";
 import { ReportItem } from "@/components/ReportItem";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { MadeUpReport } from "@/lib/made-up-data";
 
 type AppHomeProps = {
@@ -15,45 +17,53 @@ type AppHomeProps = {
 // Only the look of the app home. The page gives it the data.
 export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) {
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-muted-foreground">{dateText}</p>
-          <h1 className="mt-1 text-3xl font-bold">Today</h1>
-        </div>
-        {/* The main action sits at the top, next to the heading. Hidden once today's report is written. */}
-        {!todayTitle && (
-          <ButtonLink href="/app/reports/today">Write today&apos;s report</ButtonLink>
-        )}
+    <div className="grid gap-6">
+      <div>
+        <p className="text-muted-foreground">{dateText}</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">Today</h1>
       </div>
 
-      <section className="mt-8 rounded-xl border-2 border-input bg-panel p-6">
-        <h2 className="text-xl font-bold">Today&apos;s report</h2>
-        {todayTitle ? (
-          <p className="mt-2">You wrote: {todayTitle}</p>
-        ) : (
-          <p className="mt-2 text-muted-foreground">
-            You haven&apos;t written today&apos;s report yet.
-          </p>
-        )}
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-xl font-bold">Latest reports</h2>
-        {error ? (
-          <div className="mt-4">
-            <FormMessage>{error}</FormMessage>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-bold">Today&apos;s report</h2>
+            {/* The text says the same as the colour, so the meaning does not depend on the colour only. */}
+            <Badge variant={todayTitle ? "secondary" : "outline"} className="h-6 px-3 text-sm">
+              {todayTitle ? "Written" : "Not written yet"}
+            </Badge>
           </div>
-        ) : reports.length === 0 ? (
-          <p className="mt-3 text-muted-foreground">No reports yet. Write your first one.</p>
-        ) : (
-          <ul className="mt-4 grid gap-3">
-            {reports.map((report) => (
-              <ReportItem key={report.id} report={report} />
-            ))}
-          </ul>
-        )}
-      </section>
-    </>
+        </CardHeader>
+        <CardContent className="grid justify-items-start gap-4">
+          {todayTitle ? (
+            <p>You wrote: {todayTitle}</p>
+          ) : (
+            <>
+              <p className="text-muted-foreground">You haven&apos;t written today&apos;s report yet.</p>
+              {/* The main action sits in the card, and is hidden once today's report is written. */}
+              <ButtonLink href="/app/reports/today">Write today&apos;s report</ButtonLink>
+            </>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <h2 className="text-xl font-bold">Latest reports</h2>
+        </CardHeader>
+        <CardContent>
+          {error ? (
+            <FormMessage>{error}</FormMessage>
+          ) : reports.length === 0 ? (
+            <p className="text-muted-foreground">No reports yet. Write your first one.</p>
+          ) : (
+            <ul className="grid gap-2">
+              {reports.map((report) => (
+                <ReportItem key={report.id} report={report} />
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }

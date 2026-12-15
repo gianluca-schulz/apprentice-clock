@@ -1,5 +1,6 @@
 "use client";
 
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { ReportItem } from "@/components/ReportItem";
@@ -71,14 +72,18 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
   return (
     <>
       {visibleGroups.map((group) => (
-        <section key={group.month} className="mt-8">
-          <h2 className="text-xl font-bold">{group.month}</h2>
-          <ul className="mt-4 grid gap-3">
-            {group.reports.map((report) => (
-              <ReportItem key={report.id} report={report} />
-            ))}
-          </ul>
-        </section>
+        <Card key={group.month} className="mt-6">
+          <CardHeader>
+            <h2 className="text-xl font-bold">{group.month}</h2>
+          </CardHeader>
+          <CardContent>
+            <ul className="grid gap-2">
+              {group.reports.map((report) => (
+                <ReportItem key={report.id} report={report} />
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       ))}
 
       <div ref={sentinel} className="mt-8 grid justify-items-center gap-3">

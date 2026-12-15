@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { buttonVariants } from "@/components/ui/button";
 
 // The app bar: the bar at the top of every page under /app. It replaces the navbar there,
 // so there is only ever one bar on a screen.
 // It is a client component, because it needs the current URL (usePathname) to mark the current page.
-// It is dark blue in light and in dark mode, so the focus outline inside it is always yellow.
 export function AppBar() {
   const pathname = usePathname();
 
@@ -22,18 +22,20 @@ export function AppBar() {
 
   const accountCurrent = pathname === "/app/account";
 
-  const linkClass =
-    "inline-block rounded-full px-4 py-1.5 text-sm font-semibold focus-visible:outline-3 focus-visible:outline-offset-2";
+  // The link of the current page is filled, the others only show a background when you point at them.
+  function linkClass(current: boolean) {
+    return buttonVariants({ variant: current ? "secondary" : "ghost", size: "sm" });
+  }
 
   return (
-    <header className="bg-band px-6 text-on-band **:focus-visible:outline-sun! sm:px-10">
+    <header className="px-4 pt-4 sm:px-6">
       <nav
         aria-label="App"
-        className="mx-auto flex max-w-2xl flex-wrap items-center gap-x-2 gap-y-2 py-3"
+        className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-1 gap-y-2 rounded-xl bg-card px-3 py-2 ring-1 ring-foreground/10"
       >
         <Link
           href="/app"
-          className="mr-3 rounded-lg font-bold focus-visible:outline-3 focus-visible:outline-offset-3"
+          className="mr-3 rounded-md px-1 font-bold focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           Apprentice Clock
         </Link>
@@ -42,9 +44,7 @@ export function AppBar() {
             key={href}
             href={href}
             aria-current={current ? "page" : undefined}
-            className={`${linkClass} ${
-              current ? "bg-on-band/20" : "hover:bg-on-band/10"
-            }`}
+            className={linkClass(current)}
           >
             {label}
           </Link>
@@ -52,9 +52,7 @@ export function AppBar() {
         <Link
           href="/app/account"
           aria-current={accountCurrent ? "page" : undefined}
-          className={`${linkClass} ml-auto ${
-            accountCurrent ? "bg-on-band/20" : "underline underline-offset-4 hover:bg-on-band/10"
-          }`}
+          className={`${linkClass(accountCurrent)} ml-auto`}
         >
           Account
         </Link>

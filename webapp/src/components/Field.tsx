@@ -92,7 +92,7 @@ export function SelectField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={`h-11 w-full rounded-md border border-input bg-transparent px-4 text-base focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 ${className}`}
+        className={`h-10 w-full rounded-md border border-input bg-card px-4 text-base focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 ${className}`}
         {...props}
       >
         {children}
