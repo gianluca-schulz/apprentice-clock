@@ -1,6 +1,6 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ButtonLink } from "@/components/Button";
-import { DayField } from "@/components/DayField";
+import { DatePicker } from "@/components/DatePicker";
 import { ReportForm } from "@/components/ReportForm";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import {
@@ -36,13 +36,14 @@ export default function CreateReportPage() {
           <UnsavedChangesGuard>
             <ReportForm
               topFields={
-                <DayField
+                <DatePicker
                   name="date"
                   label="Day"
                   hint="Days that already have a report are greyed out."
+                  required
                   defaultValue={madeUpFreeDays[0]}
-                  firstDay={madeUpCreatableDays.first}
-                  lastDay={madeUpCreatableDays.last}
+                  minDay={madeUpCreatableDays.first}
+                  maxDay={madeUpCreatableDays.last}
                   disabledDays={madeUpReportedDays}
                 />
               }

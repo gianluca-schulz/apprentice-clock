@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "react-day-picker/style.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -126,16 +125,4 @@
   html {
     @apply font-sans;
   }
-}
-
-/*
-  The old calendar (react-day-picker). It is replaced by the shadcn calendar in a later step.
-*/
-.day-picker {
-  --rdp-accent-color: var(--primary);
-  --rdp-accent-background-color: var(--border);
-  --rdp-range_start-color: var(--card);
-  --rdp-range_end-color: var(--card);
-  --rdp-range_middle-color: var(--foreground);
-  --rdp-today-color: var(--foreground);
 }

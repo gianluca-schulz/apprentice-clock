@@ -29,7 +29,7 @@ async function Reports({
 
   return (
     <ReportList
-      key={`${from}-${to}`}
+      feedKey={`${from}-${to}`}
       groups={groupByMonth(reports)}
       filter={<ReportFilter from={from} to={to} />}
       filtered={Boolean(from || to)}

@@ -75,28 +75,3 @@ export function TextAreaField({
     </FieldShell>
   );
 }
-
-// A drop-down list with the browser's own select. It is only used until the date pickers replace it.
-export function SelectField({
-  label,
-  hint,
-  error,
-  className = "",
-  children,
-  ...props
-}: FieldTexts & ComponentProps<"select">) {
-  const id = useId();
-  return (
-    <FieldShell id={id} label={label} hint={hint} error={error}>
-      <select
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, hint, error)}
-        className={`h-10 w-full rounded-md border border-input bg-card px-4 text-base focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 ${className}`}
-        {...props}
-      >
-        {children}
-      </select>
-    </FieldShell>
-  );
-}

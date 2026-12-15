@@ -13,10 +13,12 @@ type ReportListProps = {
   filtered?: boolean;
   // If set, the reports could not be loaded.
   error?: string;
+  // Changes when the filter changes. Then the list starts again from the first reports.
+  feedKey?: string;
 };
 
 // Only the look of the list of all reports. The page gives it the data.
-export function ReportList({ groups, filter, filtered = false, error }: ReportListProps) {
+export function ReportList({ groups, filter, filtered = false, error, feedKey }: ReportListProps) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -37,7 +39,7 @@ export function ReportList({ groups, filter, filtered = false, error }: ReportLi
             : "No reports yet. Write your first one."}
         </p>
       ) : (
-        <ReportFeed groups={groups} />
+        <ReportFeed key={feedKey} groups={groups} />
       )}
     </>
   );
