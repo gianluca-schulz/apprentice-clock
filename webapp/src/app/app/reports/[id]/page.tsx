@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { DeleteReport } from "@/components/DeleteReport";
 import { ReportForm } from "@/components/ReportForm";
+import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { getMadeUpReport } from "@/lib/made-up-data";
 
@@ -19,17 +20,19 @@ export default async function EditReportPage({
       <Breadcrumb
         items={[{ label: "Reports", href: "/app/reports" }, { label: "Edit report" }]}
       />
-      <p className="mt-6 text-muted">{report.date}</p>
-      <h1 className="mt-1 text-3xl font-bold">Edit report</h1>
-      <div className="mt-8">
-        <UnsavedChangesGuard>
-          <ReportForm
-            defaultValues={{ title: report.title, description: report.description }}
-            submitLabel="Save changes"
-          />
-        </UnsavedChangesGuard>
-      </div>
-      <div className="mt-12 border-t-2 border-line pt-8">
+      <p className="mt-6 text-muted-foreground">{report.date}</p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight">Edit report</h1>
+      <Card className="mt-8">
+        <CardContent>
+          <UnsavedChangesGuard>
+            <ReportForm
+              defaultValues={{ title: report.title, description: report.description }}
+              submitLabel="Save changes"
+            />
+          </UnsavedChangesGuard>
+        </CardContent>
+      </Card>
+      <div className="mt-6">
         <DeleteReport />
       </div>
     </>

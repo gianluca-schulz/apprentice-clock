@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { Field, TextAreaField } from "@/components/Field";
 import { FormMessage } from "@/components/FormMessage";
 
@@ -45,7 +45,7 @@ export function ReportForm({
         defaultValue={defaultValues?.description}
         error={fieldErrors?.description}
       />
-      <Button type="submit" disabled={loading}>
+      <Button type="submit" variant="sun" disabled={loading}>
         {loading ? loadingLabel : submitLabel}
       </Button>
     </form>

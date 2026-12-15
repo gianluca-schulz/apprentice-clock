@@ -1,7 +1,8 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ButtonLink } from "@/components/Button";
-import { DayField } from "@/components/DayField";
+import { ButtonLink } from "@/components/ButtonLink";
+import { DatePicker } from "@/components/DatePicker";
 import { ReportForm } from "@/components/ReportForm";
+import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import {
   madeUpCreatableDays,
@@ -20,35 +21,38 @@ export default function CreateReportPage() {
           { label: "Create report" },
         ]}
       />
-      <h1 className="mt-6 text-3xl font-bold">Create report</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">Create report</h1>
 
       {madeUpFreeDays.length === 0 ? (
         <>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 text-muted-foreground">
             Every day of the last 30 days already has a report.
           </p>
-          <ButtonLink href="/app/reports" variant="secondary" className="mt-6">
+          <ButtonLink href="/app/reports" variant="outline" className="mt-6">
             Back to reports
           </ButtonLink>
         </>
       ) : (
-        <div className="mt-8">
+        <Card className="mt-8">
+          <CardContent>
           <UnsavedChangesGuard>
             <ReportForm
               topFields={
-                <DayField
+                <DatePicker
                   name="date"
                   label="Day"
                   hint="Days that already have a report are greyed out."
+                  required
                   defaultValue={madeUpFreeDays[0]}
-                  firstDay={madeUpCreatableDays.first}
-                  lastDay={madeUpCreatableDays.last}
+                  minDay={madeUpCreatableDays.first}
+                  maxDay={madeUpCreatableDays.last}
                   disabledDays={madeUpReportedDays}
                 />
               }
             />
           </UnsavedChangesGuard>
-        </div>
+          </CardContent>
+        </Card>
       )}
     </>
   );

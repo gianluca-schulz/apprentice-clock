@@ -1,78 +1,120 @@
 @import "tailwindcss";
-@import "react-day-picker/style.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /*
-  Colours of the design (direction B, see design/prototypes/b-practical.html).
-  The variables below hold the values. Light mode is the default,
-  dark mode replaces them when the system is set to dark.
+  Dark mode follows the system setting (prefers-color-scheme), not a class.
+  shadcn expects a .dark class by default, so we point its "dark:" variant at the media query instead.
+*/
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+  Colours of the design (direction B "Bento"). The variables use the names of shadcn/ui,
+  so every shadcn component picks them up. Light mode is the default,
+  dark mode replaces the values when the system is set to dark.
 */
 :root {
-  --page: #e3e9f2;
-  --panel: #ffffff;
-  --text: #0c2145;
-  --muted: #46587a;
+  --background: #d6dfec;
+  --foreground: #0c2145;
+  --card: #ffffff;
+  --card-foreground: #0c2145;
+  --popover: #ffffff;
+  --popover-foreground: #0c2145;
+  --primary: #173b7a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f8;
+  --secondary-foreground: #0c2145;
+  --muted: #eef2f8;
+  --muted-foreground: #46587a;
+  --accent: #dbe4f3;
+  --accent-foreground: #0c2145;
+  --destructive: #b3261e;
+  /* The border of cards and dividers (soft) and the border of form fields (stronger). */
+  --border: #c3cfe3;
+  --input: #667a9f;
+  --ring: #0c2145;
+  --radius: 0.5rem;
+
+  /* Our own colours that shadcn has no name for. */
   --band: #14305f;
-  --accent: #173b7a;
   --sun: #e3b93b;
-  --line: #c3cfe3;
-  --border: #667a9f;
-  --focus: #0c2145;
-  --error: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0a1426;
-    --panel: #101d38;
-    --text: #e8eef9;
-    --muted: #9aaccb;
+    --background: #0a1426;
+    --foreground: #e8eef9;
+    --card: #101d38;
+    --card-foreground: #e8eef9;
+    --popover: #101d38;
+    --popover-foreground: #e8eef9;
+    --primary: #9cc0ff;
+    --primary-foreground: #0a1426;
+    --secondary: #16264a;
+    --secondary-foreground: #e8eef9;
+    --muted: #16264a;
+    --muted-foreground: #9aaccb;
+    --accent: #1b2f55;
+    --accent-foreground: #e8eef9;
+    --destructive: #ff9a94;
+    --border: #243b69;
+    --input: #5673ad;
+    --ring: #e3b93b;
+
     --band: #102a55;
-    --accent: #9cc0ff;
-    --line: #243b69;
-    --border: #5673ad;
-    --focus: #e3b93b;
-    --error: #ff9a94;
   }
 }
 
 /*
-  This block makes Tailwind know the names. --color-page gives the classes
-  bg-page, text-page, border-page, and so on.
+  This block makes Tailwind know the names. --color-background gives the classes
+  bg-background, text-background, border-background, and so on.
 */
 @theme inline {
-  --color-page: var(--page);
-  --color-panel: var(--panel);
-  --color-text: var(--text);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
-  --color-band: var(--band);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-sun: var(--sun);
-  --color-line: var(--line);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-focus: var(--focus);
-  --color-error: var(--error);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-band: var(--band);
+  --color-sun: var(--sun);
 
   /* Same in light and dark, so they are plain values and not variables above. */
   --color-on-band: #ffffff;
   --color-on-sun: #0c2145;
 
-  --font-sans: var(--font-figtree);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-body {
-  background: var(--page);
-  color: var(--text);
-}
-
-/*
-  The calendar (react-day-picker). The library has its own variables, so we only point them
-  to our colours. The class day-picker is set on every calendar.
-*/
-.day-picker {
-  --rdp-accent-color: var(--accent);
-  --rdp-accent-background-color: var(--line);
-  --rdp-range_start-color: var(--panel);
-  --rdp-range_end-color: var(--panel);
-  --rdp-range_middle-color: var(--text);
-  --rdp-today-color: var(--text);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import type { MadeUpReport } from "@/lib/made-up-data";
 
-// One row in a list of reports: the date and the title. The whole row is a link to the edit screen.
+// One row in a list of reports: the title and the date. The whole row is a link to the edit screen.
 export function ReportItem({ report }: { report: MadeUpReport }) {
   return (
     <li>
       <Link
         href={`/app/reports/${report.id}`}
-        className="block rounded-xl border-2 border-border bg-panel px-4 py-3 hover:border-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+        className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-md border bg-secondary px-4 py-3 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
-        <span className="block text-sm font-semibold text-muted">{report.date}</span>
-        <span className="block">{report.title}</span>
+        <span className="font-semibold">{report.title}</span>
+        <span className="text-sm text-muted-foreground">{report.date}</span>
       </Link>
     </li>
   );

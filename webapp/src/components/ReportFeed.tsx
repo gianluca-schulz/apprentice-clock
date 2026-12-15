@@ -1,7 +1,8 @@
 "use client";
 
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { ReportItem } from "@/components/ReportItem";
 import type { MadeUpReportGroup } from "@/lib/made-up-data";
 
@@ -71,23 +72,27 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
   return (
     <>
       {visibleGroups.map((group) => (
-        <section key={group.month} className="mt-8">
-          <h2 className="text-xl font-bold">{group.month}</h2>
-          <ul className="mt-4 grid gap-3">
-            {group.reports.map((report) => (
-              <ReportItem key={report.id} report={report} />
-            ))}
-          </ul>
-        </section>
+        <Card key={group.month} className="mt-6">
+          <CardHeader>
+            <h2 className="text-xl font-bold">{group.month}</h2>
+          </CardHeader>
+          <CardContent>
+            <ul className="grid gap-2">
+              {group.reports.map((report) => (
+                <ReportItem key={report.id} report={report} />
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       ))}
 
       <div ref={sentinel} className="mt-8 grid justify-items-center gap-3">
         {hasMore && (
-          <Button variant="secondary" onClick={loadMore} disabled={loading}>
+          <Button type="button" variant="outline" onClick={loadMore} disabled={loading}>
             {loading ? "Loading..." : "Load more"}
           </Button>
         )}
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-sm text-muted-foreground">
           {loading
             ? "Loading more reports..."
             : hasMore

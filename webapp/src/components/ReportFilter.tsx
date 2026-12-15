@@ -1,62 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { DayPicker } from "react-day-picker";
-import type { DateRange } from "react-day-picker";
-import { ButtonLink } from "@/components/Button";
-import { DatePopover } from "@/components/DatePopover";
-import { formatDay, fromDayText, toDayText } from "@/lib/dates";
+import { ButtonLink } from "@/components/ButtonLink";
+import { DatePicker } from "@/components/DatePicker";
 
 type ReportFilterProps = {
-  // The current choice (from the URL), as text like "2026-11-03". Empty means "no filter".
+  // The current choice (from the URL), as text like "2026-11-03". Empty means "no limit".
   from?: string;
   to?: string;
 };
 
-// The filter above the list: one calendar popup to choose a period.
-// As soon as both ends of the period are chosen, the URL changes (for example
-// /app/reports?from=2026-11-03&to=2026-11-30) and the page shows the matching reports.
-// The URL holds the choice, so the page can be reloaded or shared.
-// It is a client component, because it remembers the choice (useState) and changes the URL (useRouter).
+// The filter above the list: two date pickers, "From" and "To".
+// As soon as one of them changes, the URL changes (for example /app/reports?from=2026-11-03&to=2026-11-30)
+// and the page shows the matching reports. One end alone works too.
+// The URL is the one place that holds the choice. The pickers only show what the URL says,
+// so "Clear filter", the back button and a reload always match what is on the screen.
+// It is a client component, because it changes the URL (useRouter) and needs React's transition tools.
 export function ReportFilter({ from, to }: ReportFilterProps) {
   const router = useRouter();
-  const [range, setRange] = useState<DateRange | undefined>(
-    from || to ? { from: fromDayText(from), to: fromDayText(to) } : undefined,
-  );
+  const [, startTransition] = useTransition();
+  // While the page loads for the new URL, show the new choice already (optimistic).
+  // When the page has arrived, the real values from the URL take over again.
+  const [range, setRange] = useOptimistic<{ from?: string; to?: string }>({ from, to });
 
-  function summary() {
-    if (!range?.from) return "All reports";
-    const start = formatDay(toDayText(range.from));
-    // Only the first day is chosen so far: the person still has to click the last day.
-    return range.to ? `${start} – ${formatDay(toDayText(range.to))}` : `${start} – choose the last day`;
-  }
-
-  function onSelect(next: DateRange | undefined, close: () => void) {
-    setRange(next);
-    if (next?.from && next?.to) {
-      const query = new URLSearchParams({ from: toDayText(next.from), to: toDayText(next.to) });
-      router.push(`/app/reports?${query}`);
-      close();
-    }
+  function change(next: { from?: string; to?: string }) {
+    const query = new URLSearchParams();
+    if (next.from) query.set("from", next.from);
+    if (next.to) query.set("to", next.to);
+    const text = query.toString();
+    startTransition(() => {
+      setRange(next);
+      router.push(text ? `/app/reports?${text}` : "/app/reports");
+    });
   }
 
   return (
-    <div role="group" aria-label="Filter reports" className="flex flex-wrap items-end gap-4">
-      <DatePopover label="Period" summary={summary()}>
-        {(close) => (
-          <DayPicker
-            mode="range"
-            className="day-picker"
-            weekStartsOn={1}
-            selected={range}
-            defaultMonth={range?.from}
-            onSelect={(next) => onSelect(next, close)}
-          />
-        )}
-      </DatePopover>
-      {(from || to) && (
-        <ButtonLink href="/app/reports" variant="secondary" size="sm">
+    <div role="group" aria-label="Filter reports" className="flex flex-wrap items-end gap-3">
+      {/* From cannot be after To, and To cannot be before From. */}
+      <DatePicker
+        label="From"
+        placeholder="Start date"
+        value={range.from ?? null}
+        maxDay={range.to}
+        onChange={(value) => change({ ...range, from: value })}
+      />
+      <DatePicker
+        label="To"
+        placeholder="End date"
+        value={range.to ?? null}
+        minDay={range.from}
+        onChange={(value) => change({ ...range, to: value })}
+      />
+      {(range.from || range.to) && (
+        <ButtonLink href="/app/reports" variant="outline" size="sm" className="mb-1">
           Clear filter
         </ButtonLink>
       )}

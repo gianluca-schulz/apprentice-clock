@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { Field } from "@/components/Field";
 import { FormMessage } from "@/components/FormMessage";
 
@@ -35,7 +35,7 @@ export function SignInForm({
         autoComplete="current-password"
         error={fieldErrors?.password}
       />
-      <Button type="submit" disabled={loading}>
+      <Button type="submit" variant="sun" disabled={loading}>
         {loading ? "Logging in..." : "Log in"}
       </Button>
     </form>

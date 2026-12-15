@@ -9,12 +9,16 @@ import { AppBar } from "@/components/AppBar";
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Suspense fallback={<div className="h-14 bg-band" />}>
+      <Suspense
+        fallback={
+          <div className="px-4 pt-4 sm:px-6">
+            <div className="mx-auto h-14 max-w-3xl rounded-xl bg-card ring-1 ring-foreground/10" />
+          </div>
+        }
+      >
         <AppBar />
       </Suspense>
-      <main className="mx-auto w-full max-w-2xl px-6 py-10 sm:px-10">
-        {children}
-      </main>
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
     </>
   );
 }

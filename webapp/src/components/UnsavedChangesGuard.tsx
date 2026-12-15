@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/Button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 // Where the person wanted to go when we stopped them: to a link inside the app, or one step back.
 type Pending = { type: "link"; href: string } | { type: "back" };
@@ -20,10 +29,8 @@ export function UnsavedChangesGuard({ children }: { children: ReactNode }) {
   const [dirty, setDirty] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
   const wrapper = useRef<HTMLDivElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   // True once the person chose "Leave without saving", so the back button is not stopped a second time.
   const leaving = useRef(false);
-  const titleId = useId();
 
   useEffect(() => {
     if (!dirty) return;
@@ -66,15 +73,6 @@ export function UnsavedChangesGuard({ children }: { children: ReactNode }) {
     };
   }, [dirty]);
 
-  // Opens and closes the <dialog> when "pending" changes. showModal() puts the dialog on top of the page,
-  // keeps the keyboard inside it and moves the focus into it. close() gives the focus back to where it was.
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (pending && !element.open) element.showModal();
-    if (!pending && element.open) element.close();
-  }, [pending]);
-
   function keepEditing() {
     // If the person pressed back, the extra history entry is gone: add it again.
     if (pending?.type === "back") window.history.pushState(null, "", window.location.href);
@@ -104,31 +102,33 @@ export function UnsavedChangesGuard({ children }: { children: ReactNode }) {
       onSubmit={() => setDirty(false)}
     >
       {children}
-      <dialog
-        ref={dialog}
-        aria-labelledby={titleId}
-        // Escape closes a dialog by itself. We handle it ourselves, so it counts as "Keep editing".
-        onCancel={(event) => {
-          event.preventDefault();
-          keepEditing();
+      {/* The shadcn alert dialog: it covers the page, keeps the keyboard inside and moves the focus into it.
+          Escape or a click outside count as "Keep editing". */}
+      <AlertDialog
+        open={pending !== null}
+        onOpenChange={(open) => {
+          if (!open) keepEditing();
         }}
-        className="m-auto w-[calc(100%-3rem)] max-w-md rounded-xl border-2 border-border bg-panel p-6 text-text backdrop:bg-black/60"
       >
-        <h2 id={titleId} className="text-xl font-bold">
-          Leave this page?
-        </h2>
-        <p className="mt-2 text-muted">You have changes that are not saved yet.</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {/* Keep editing is focused first: the safe choice. */}
-          <Button variant="secondary" onClick={keepEditing} autoFocus>
-            Keep editing
-          </Button>
-          <Button onClick={saveReport}>Save report</Button>
-          <Button variant="danger" onClick={leave}>
-            Leave without saving
-          </Button>
-        </div>
-      </dialog>
+        <AlertDialogContent size="default" className="p-6 sm:max-w-md">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-xl font-bold">Leave this page?</AlertDialogTitle>
+            <AlertDialogDescription className="text-base">
+              You have changes that are not saved yet.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="-mx-6 -mb-6 flex-col p-6 sm:flex-col sm:justify-start">
+            {/* Keep editing comes first: it gets the focus, the safe choice. */}
+            <AlertDialogCancel className="w-full">Keep editing</AlertDialogCancel>
+            <AlertDialogAction variant="sun" className="w-full" onClick={saveReport}>
+              Save report
+            </AlertDialogAction>
+            <AlertDialogAction variant="destructive" className="w-full" onClick={leave}>
+              Leave without saving
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
