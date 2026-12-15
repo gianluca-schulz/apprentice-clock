@@ -8,7 +8,7 @@ export default function SignUpPage() {
       <div className="mt-8">
         <SignUpForm />
       </div>
-      <p className="mt-10 text-muted">Already have an account?</p>
+      <p className="mt-10 text-muted-foreground">Already have an account?</p>
       <ButtonLink href="/login" variant="secondary" className="mt-3">
         Log in
       </ButtonLink>

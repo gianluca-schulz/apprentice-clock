@@ -24,19 +24,19 @@ export function AccountDetails({ user, error, logOutProps }: AccountDetailsProps
         ) : (
           user && (
             // A description list: each term (dt) belongs to the value (dd) after it.
-            <dl className="grid gap-4 rounded-xl border-2 border-border bg-panel p-6">
+            <dl className="grid gap-4 rounded-xl border-2 border-input bg-panel p-6">
               <div>
-                <dt className="text-sm font-semibold text-muted">Name</dt>
+                <dt className="text-sm font-semibold text-muted-foreground">Name</dt>
                 <dd>
                   {user.firstName} {user.lastName}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-muted">Email</dt>
+                <dt className="text-sm font-semibold text-muted-foreground">Email</dt>
                 <dd className="break-all">{user.email}</dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-muted">Member since</dt>
+                <dt className="text-sm font-semibold text-muted-foreground">Member since</dt>
                 <dd>{user.memberSince}</dd>
               </div>
             </dl>

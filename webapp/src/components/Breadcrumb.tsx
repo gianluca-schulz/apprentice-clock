@@ -15,14 +15,14 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         {items.map((item, index) => (
           <li key={item.label} className="flex items-center gap-2">
             {index > 0 && (
-              <span aria-hidden="true" className="text-muted">
+              <span aria-hidden="true" className="text-muted-foreground">
                 /
               </span>
             )}
             {item.href ? (
               <Link
                 href={item.href}
-                className="rounded-lg text-muted underline underline-offset-4 hover:text-text focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+                className="rounded-lg text-muted-foreground underline underline-offset-4 hover:text-text focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
               >
                 {item.label}
               </Link>

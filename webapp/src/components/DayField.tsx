@@ -52,7 +52,7 @@ export function DayField({ name, label, hint, defaultValue, firstDay, lastDay, d
         )}
       </DatePopover>
       <input type="hidden" name={name} value={day ? toDayText(day) : ""} />
-      {hint && <p className="text-sm text-muted">{hint}</p>}
+      {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
     </div>
   );
 }

@@ -5,9 +5,9 @@ import type { ComponentProps, ReactNode } from "react";
 // so the error also has text (and the text starts with "Error:").
 function controlStyles(hasError: boolean) {
   return (
-    "w-full rounded-xl border-2 bg-panel px-4 py-3 text-text placeholder:text-muted " +
+    "w-full rounded-xl border-2 bg-panel px-4 py-3 text-text placeholder:text-muted-foreground " +
     "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus " +
-    (hasError ? "border-error" : "border-border")
+    (hasError ? "border-error" : "border-input")
   );
 }
 
@@ -32,7 +32,7 @@ function FieldShell({
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="text-sm text-muted">
+        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}

@@ -18,7 +18,7 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-muted">{dateText}</p>
+          <p className="text-muted-foreground">{dateText}</p>
           <h1 className="mt-1 text-3xl font-bold">Today</h1>
         </div>
         {/* The main action sits at the top, next to the heading. Hidden once today's report is written. */}
@@ -27,12 +27,12 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
         )}
       </div>
 
-      <section className="mt-8 rounded-xl border-2 border-border bg-panel p-6">
+      <section className="mt-8 rounded-xl border-2 border-input bg-panel p-6">
         <h2 className="text-xl font-bold">Today&apos;s report</h2>
         {todayTitle ? (
           <p className="mt-2">You wrote: {todayTitle}</p>
         ) : (
-          <p className="mt-2 text-muted">
+          <p className="mt-2 text-muted-foreground">
             You haven&apos;t written today&apos;s report yet.
           </p>
         )}
@@ -45,7 +45,7 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
             <FormMessage>{error}</FormMessage>
           </div>
         ) : reports.length === 0 ? (
-          <p className="mt-3 text-muted">No reports yet. Write your first one.</p>
+          <p className="mt-3 text-muted-foreground">No reports yet. Write your first one.</p>
         ) : (
           <ul className="mt-4 grid gap-3">
             {reports.map((report) => (

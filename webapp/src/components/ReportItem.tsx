@@ -7,9 +7,9 @@ export function ReportItem({ report }: { report: MadeUpReport }) {
     <li>
       <Link
         href={`/app/reports/${report.id}`}
-        className="block rounded-xl border-2 border-border bg-panel px-4 py-3 hover:border-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+        className="block rounded-xl border-2 border-input bg-panel px-4 py-3 hover:border-primary focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
       >
-        <span className="block text-sm font-semibold text-muted">{report.date}</span>
+        <span className="block text-sm font-semibold text-muted-foreground">{report.date}</span>
         <span className="block">{report.title}</span>
       </Link>
     </li>

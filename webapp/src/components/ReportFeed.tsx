@@ -87,7 +87,7 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
             {loading ? "Loading..." : "Load more"}
           </Button>
         )}
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-sm text-muted-foreground">
           {loading
             ? "Loading more reports..."
             : hasMore

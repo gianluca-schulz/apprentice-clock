@@ -14,7 +14,7 @@ export default function TodayReportPage() {
           { label: "Today's report" },
         ]}
       />
-      <p className="mt-6 text-muted">{madeUpToday}</p>
+      <p className="mt-6 text-muted-foreground">{madeUpToday}</p>
       <h1 className="mt-1 text-3xl font-bold">Write today&apos;s report</h1>
       <div className="mt-8">
         <UnsavedChangesGuard>

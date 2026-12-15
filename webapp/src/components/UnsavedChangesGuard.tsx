@@ -112,12 +112,12 @@ export function UnsavedChangesGuard({ children }: { children: ReactNode }) {
           event.preventDefault();
           keepEditing();
         }}
-        className="m-auto w-[calc(100%-3rem)] max-w-md rounded-xl border-2 border-border bg-panel p-6 text-text backdrop:bg-black/60"
+        className="m-auto w-[calc(100%-3rem)] max-w-md rounded-xl border-2 border-input bg-panel p-6 text-text backdrop:bg-black/60"
       >
         <h2 id={titleId} className="text-xl font-bold">
           Leave this page?
         </h2>
-        <p className="mt-2 text-muted">You have changes that are not saved yet.</p>
+        <p className="mt-2 text-muted-foreground">You have changes that are not saved yet.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           {/* Keep editing is focused first: the safe choice. */}
           <Button variant="secondary" onClick={keepEditing} autoFocus>

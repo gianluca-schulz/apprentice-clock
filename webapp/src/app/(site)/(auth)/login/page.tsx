@@ -8,7 +8,7 @@ export default function LoginPage() {
       <div className="mt-8">
         <SignInForm />
       </div>
-      <p className="mt-10 text-muted">No account yet?</p>
+      <p className="mt-10 text-muted-foreground">No account yet?</p>
       <ButtonLink href="/signup" variant="secondary" className="mt-3">
         Create account
       </ButtonLink>

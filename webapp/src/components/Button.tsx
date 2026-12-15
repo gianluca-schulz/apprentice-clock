@@ -13,7 +13,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "border-transparent bg-sun text-on-sun hover:brightness-95",
-  secondary: "border-border bg-transparent text-text hover:border-accent",
+  secondary: "border-input bg-transparent text-text hover:border-primary",
   // For actions that cannot be undone, like deleting.
   danger: "border-error bg-transparent text-error hover:brightness-90",
 };

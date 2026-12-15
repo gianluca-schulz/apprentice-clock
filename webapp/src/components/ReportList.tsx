@@ -31,7 +31,7 @@ export function ReportList({ groups, filter, filtered = false, error }: ReportLi
           <FormMessage>{error}</FormMessage>
         </div>
       ) : groups.length === 0 ? (
-        <p className="mt-8 text-muted">
+        <p className="mt-8 text-muted-foreground">
           {filtered
             ? "No reports in this period. Change the filter or clear it."
             : "No reports yet. Write your first one."}

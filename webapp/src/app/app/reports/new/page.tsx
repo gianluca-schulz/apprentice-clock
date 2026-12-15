@@ -24,7 +24,7 @@ export default function CreateReportPage() {
 
       {madeUpFreeDays.length === 0 ? (
         <>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 text-muted-foreground">
             Every day of the last 30 days already has a report.
           </p>
           <ButtonLink href="/app/reports" variant="secondary" className="mt-6">

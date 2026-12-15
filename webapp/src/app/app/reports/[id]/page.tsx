@@ -19,7 +19,7 @@ export default async function EditReportPage({
       <Breadcrumb
         items={[{ label: "Reports", href: "/app/reports" }, { label: "Edit report" }]}
       />
-      <p className="mt-6 text-muted">{report.date}</p>
+      <p className="mt-6 text-muted-foreground">{report.date}</p>
       <h1 className="mt-1 text-3xl font-bold">Edit report</h1>
       <div className="mt-8">
         <UnsavedChangesGuard>
