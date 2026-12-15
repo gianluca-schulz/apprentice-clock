@@ -1,17 +1,22 @@
 import { ButtonLink } from "@/components/Button";
 import { SignUpForm } from "@/components/SignUpForm";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 
 export default function SignUpPage() {
   return (
-    <>
-      <h1 className="text-3xl font-bold">Create account</h1>
-      <div className="mt-8">
+    <Card className="[--card-spacing:--spacing(8)]">
+      <CardHeader>
+        <h1 className="text-3xl font-bold tracking-tight">Create account</h1>
+      </CardHeader>
+      <CardContent>
         <SignUpForm />
-      </div>
-      <p className="mt-10 text-muted-foreground">Already have an account?</p>
-      <ButtonLink href="/login" variant="secondary" className="mt-3">
-        Log in
-      </ButtonLink>
-    </>
+      </CardContent>
+      <CardFooter className="grid justify-items-start gap-3 border-t bg-muted/50 py-6">
+        <p className="text-muted-foreground">Already have an account?</p>
+        <ButtonLink href="/login" variant="secondary">
+          Log in
+        </ButtonLink>
+      </CardFooter>
+    </Card>
   );
 }
