@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { buttonVariants } from "@/components/ui/button";
 
 // The navbar: a floating pill at the top of the public pages (landing page, log in, sign up, status).

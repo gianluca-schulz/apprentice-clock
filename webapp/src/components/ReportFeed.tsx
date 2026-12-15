@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { ReportItem } from "@/components/ReportItem";
 import type { MadeUpReportGroup } from "@/lib/made-up-data";
 
@@ -88,7 +88,7 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
 
       <div ref={sentinel} className="mt-8 grid justify-items-center gap-3">
         {hasMore && (
-          <Button variant="secondary" onClick={loadMore} disabled={loading}>
+          <Button type="button" variant="outline" onClick={loadMore} disabled={loading}>
             {loading ? "Loading..." : "Load more"}
           </Button>
         )}

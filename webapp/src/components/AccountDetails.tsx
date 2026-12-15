@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/FormMessage";
 import { Card, CardContent } from "@/components/ui/card";
 import type { madeUpUser } from "@/lib/made-up-data";
@@ -49,7 +49,7 @@ export function AccountDetails({ user, error, logOutProps }: AccountDetailsProps
 
       {/* Log out always shows, even if the account could not be loaded, so people can always leave. */}
       <div>
-        <Button variant="secondary" {...logOutProps}>
+        <Button type="button" variant="outline" {...logOutProps}>
           Log out
         </Button>
       </div>

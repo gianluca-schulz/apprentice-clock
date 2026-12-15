@@ -1,6 +1,6 @@
 # Webapp
 
-The web frontend of Apprentice Clock: Next.js (App Router), React, TypeScript and Tailwind CSS.
+The web frontend of Apprentice Clock: Next.js (App Router), React, TypeScript, Tailwind CSS and shadcn/ui for the components.
 
 ## Setup
 
@@ -57,6 +57,9 @@ The `webapp_validation` job in `.github/workflows/webapp-ci.yml` installs from t
 | `public/` | Static files served as they are, for example `/next.svg`. |
 | `src/app/layout.tsx` | The frame around every page: `<html>`, `<body>`, fonts and metadata. |
 | `src/app/page.tsx` | The start page, shown at `/`. |
-| `src/app/globals.css` | Global styles: loads Tailwind and defines colours and fonts. |
+| `src/app/globals.css` | Global styles: loads Tailwind, defines the colours (shadcn's variable names, light and dark by the system setting), the corner radius and the fonts. |
 | `src/app/favicon.ico` | The icon in the browser tab. |
+| `components.json` | The settings of shadcn/ui: style, aliases, where its components go. Read by the `shadcn` command line tool. |
+| `src/components/ui/` | The shadcn/ui components (button, card, input, popover, calendar, alert dialog, ...). They are copied into the repo, so they are ours and can be changed. |
+| `src/lib/utils.ts` | The `cn` helper that joins class names. Used by every shadcn component. |
 | `src/lib/config.ts` | Reads the settings from environment variables, in one place. |

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { Field } from "@/components/Field";
 import { FormMessage } from "@/components/FormMessage";
 
@@ -55,7 +55,7 @@ export function SignUpForm({
         hint="8 to 32 characters."
         error={fieldErrors?.password}
       />
-      <Button type="submit" disabled={loading}>
+      <Button type="submit" variant="sun" disabled={loading}>
         {loading ? "Creating account..." : "Create account"}
       </Button>
     </form>

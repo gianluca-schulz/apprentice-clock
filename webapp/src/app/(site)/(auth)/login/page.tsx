@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { SignInForm } from "@/components/SignInForm";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 
@@ -13,7 +13,7 @@ export default function LoginPage() {
       </CardContent>
       <CardFooter className="grid justify-items-start gap-3 border-t bg-muted/50 py-6">
         <p className="text-muted-foreground">No account yet?</p>
-        <ButtonLink href="/signup" variant="secondary">
+        <ButtonLink href="/signup" variant="outline">
           Create account
         </ButtonLink>
       </CardFooter>

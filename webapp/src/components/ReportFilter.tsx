@@ -2,7 +2,7 @@
 
 import { useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { DatePicker } from "@/components/DatePicker";
 
 type ReportFilterProps = {
@@ -53,7 +53,7 @@ export function ReportFilter({ from, to }: ReportFilterProps) {
         onChange={(value) => change({ ...range, to: value })}
       />
       {(range.from || range.to) && (
-        <ButtonLink href="/app/reports" variant="secondary" size="sm" className="mb-1">
+        <ButtonLink href="/app/reports" variant="outline" size="sm" className="mb-1">
           Clear filter
         </ButtonLink>
       )}

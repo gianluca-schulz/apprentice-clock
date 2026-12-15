@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { FormMessage } from "@/components/FormMessage";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportFeed } from "@/components/ReportFeed";

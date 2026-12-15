@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { Card, CardContent } from "@/components/ui/card";
 import { howItWorks } from "@/lib/made-up-data";
 
@@ -20,7 +20,7 @@ export default function LandingPage() {
           <ButtonLink href="/signup">Create account</ButtonLink>
           <ButtonLink
             href="/login"
-            variant="secondary"
+            variant="outline"
             className="border-on-band/40 text-on-band hover:bg-on-band/10 hover:text-on-band"
           >
             Log in

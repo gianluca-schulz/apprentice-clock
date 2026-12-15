@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { FormMessage } from "@/components/FormMessage";
 import { ReportItem } from "@/components/ReportItem";
 import { Badge } from "@/components/ui/badge";

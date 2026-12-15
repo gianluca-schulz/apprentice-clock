@@ -95,14 +95,6 @@
   --color-on-band: #ffffff;
   --color-on-sun: #0c2145;
 
-  /* The old names of the first design. The old components use them until they are replaced. */
-  --color-page: var(--background);
-  --color-panel: var(--card);
-  --color-text: var(--foreground);
-  --color-line: var(--border);
-  --color-focus: var(--ring);
-  --color-error: var(--destructive);
-
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
 

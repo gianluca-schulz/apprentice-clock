@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 
 // Shown when the page calls notFound(): there is no report with this id.
 export default function ReportNotFound() {
@@ -8,7 +8,7 @@ export default function ReportNotFound() {
       <p className="mt-3 text-muted-foreground">
         This report does not exist, or it was deleted.
       </p>
-      <ButtonLink href="/app/reports" variant="secondary" className="mt-6">
+      <ButtonLink href="/app/reports" variant="outline" className="mt-6">
         Back to reports
       </ButtonLink>
     </>
