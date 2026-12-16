@@ -12,17 +12,18 @@ export class ApiError extends Error {
   }
 }
 
-
 export async function jsonReturn<T>(
-  path: string, data: object, schema: z.ZodType<T>
-):Promise<T>{
+  path: string,
+  data: object,
+  schema: z.ZodType<T>
+): Promise<T> {
   const response = await fetch(`${config.backendUrl}${path}`, {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(data)
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
   });
   if (!response.ok) {
-     throw new ApiError(response.status, "request failed");
+    throw new ApiError(response.status, "request failed");
   }
   return schema.parse(await response.json());
 }
@@ -30,7 +31,7 @@ export async function jsonReturn<T>(
 export async function signIn(
   email: string,
   password: string
-){
+) {
   return jsonReturn("/auth/token", { email: email, password: password }, tokenResponseSchema);
 }
 
@@ -39,7 +40,13 @@ export async function signUp(
   lastName: string,
   email: string,
   password: string
-){ 
-  return jsonReturn("/auth/register", {first_name: firstName,last_name:lastName, email: email, password: password }, tokenResponseSchema);
+) {
+  return jsonReturn("/auth/register",
+    {
+      first_name: firstName,
+      last_name: lastName,
+      email: email,
+      password: password
+    },
+    tokenResponseSchema);
 }
-
