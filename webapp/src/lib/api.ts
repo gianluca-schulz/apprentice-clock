@@ -23,9 +23,10 @@ export class ApiError extends Error {
 export async function jsonReturn<T>(
   path: string,
   schema: z.ZodType<T>,
-  data?: object
+  data?: object,
+  method?: "POST" | "GET" | "PATCH"
 ): Promise<T> {
-  const method = data !== undefined ? "POST" : "GET";
+  const requestMethod = method ?? (data !== undefined ? "POST" : "GET");
   const body = data !== undefined ? JSON.stringify(data) : undefined;
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {};
@@ -36,7 +37,7 @@ export async function jsonReturn<T>(
     headers["Authorization"] = `Bearer ${token}`;
   }
   const response = await fetch(`${config.backendUrl}${path}`, {
-    method: method,
+    method: requestMethod,
     headers: headers,
     body: body,
   });
@@ -72,4 +73,19 @@ export async function signUp(
 
 export async function getMe() {
   return jsonReturn("/auth/me", meResponseSchema);
+}
+
+export async function deleteReport(reportId: string) {
+  const token = localStorage.getItem("token");
+  const headers: Record<string, string> = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  const response = await fetch(`${config.backendUrl}/reports/${reportId}`, {
+    method: "DELETE",
+    headers: headers,
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, "request failed");
+  }
 }
