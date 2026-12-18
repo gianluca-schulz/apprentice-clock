@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { FormMessage } from "@/components/FormMessage";
+import { Greeting } from "@/components/Greeting";
 import { ReportItem } from "@/components/ReportItem";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -19,6 +20,10 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
   return (
     <div className="grid gap-6">
       <div>
+        {/* The greeting is a client component: it asks the API for the name in the browser. */}
+        <div className="mb-1 text-lg font-semibold">
+          <Greeting />
+        </div>
         <p className="text-muted-foreground">{dateText}</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">Today</h1>
       </div>
