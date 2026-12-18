@@ -11,6 +11,7 @@ export function SignInContainer() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(undefined);
+    const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
     const password = formData.get("password");
@@ -22,6 +23,8 @@ export function SignInContainer() {
       const result = await signIn(email, password);
       localStorage.setItem("token", result.access_token);
       router.push("/app");
+      form.reset();
+      setStatus("idle");
     } catch (problem) {
       if (problem instanceof ApiError && problem.status === 401) {
         setError("Login failed. Email or password is wrong");
