@@ -122,3 +122,12 @@ export async function addReport(date: string, title: string, description: string
     },
   );
 }
+
+export async function updateReport(reportId: string, title: string, description: string) {
+  return jsonReturn(
+    `/reports/${reportId}`,
+    reportSchema,
+    { title: title, description: description },
+    "PATCH",
+  );
+}
