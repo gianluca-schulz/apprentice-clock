@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { DeleteReport } from "@/components/DeleteReport";
+import { DeleteReportContainer } from "@/components/DeleteReportContainer";
 import { FormMessage } from "@/components/FormMessage";
 import { PageSkeleton } from "@/components/PageSkeleton";
-import { ReportForm } from "@/components/ReportForm";
+import { EditReportContainer } from "@/components/EditReportContainer";
 import { ReportNotFound } from "@/components/ReportNotFound";
 import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
@@ -70,15 +70,15 @@ export function EditReportLoader({ id }: { id: string }) {
       <Card className="mt-8">
         <CardContent>
           <UnsavedChangesGuard>
-            <ReportForm
+            <EditReportContainer
+              reportId={report.id}
               defaultValues={{ title: report.title, description: report.description }}
-              submitLabel="Save changes"
             />
           </UnsavedChangesGuard>
         </CardContent>
       </Card>
       <div className="mt-6">
-        <DeleteReport />
+        <DeleteReportContainer reportId={report.id} />
       </div>
     </>
   );
