@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { DatePicker } from "@/components/DatePicker";
 import { FormMessage } from "@/components/FormMessage";
 import { PageSkeleton } from "@/components/PageSkeleton";
-import { ReportForm } from "@/components/ReportForm";
+import { CreateReportContainer } from "@/components/CreateReportContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { creatableDays, freeDays } from "@/lib/reports";
@@ -72,7 +72,7 @@ function CreateForm({ reportedDays }: { reportedDays: string[] }) {
     <Card className="mt-8">
       <CardContent>
         <UnsavedChangesGuard>
-          <ReportForm
+          <CreateReportContainer
             topFields={
               <DatePicker
                 name="date"

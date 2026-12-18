@@ -1,5 +1,5 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { ReportForm } from "@/components/ReportForm";
+import { CreateReportContainer } from "@/components/CreateReportContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { TodayText } from "@/components/TodayText";
@@ -20,7 +20,7 @@ export default function TodayReportPage() {
       <Card className="mt-8">
         <CardContent>
           <UnsavedChangesGuard>
-            <ReportForm />
+            <CreateReportContainer forToday />
           </UnsavedChangesGuard>
         </CardContent>
       </Card>

@@ -110,3 +110,15 @@ export async function deleteReport(reportId: string) {
     throw new ApiError(response.status, "request failed");
   }
 }
+
+export async function addReport(date: string, title: string, description: string) {
+  return jsonReturn(
+    "/reports",
+    reportSchema,
+    {
+      date: date,
+      title: title,
+      description: description,
+    },
+  );
+}
