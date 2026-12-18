@@ -2,11 +2,11 @@ import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/FormMessage";
 import { Card, CardContent } from "@/components/ui/card";
-import type { madeUpUser } from "@/lib/made-up-data";
+import type { User } from "@/lib/api";
 
 type AccountDetailsProps = {
   // The person, or null if it could not be loaded.
-  user: typeof madeUpUser | null;
+  user: User | null;
   // If set, the account could not be loaded.
   error?: string;
   // Props for the "Log out" button, for example onClick. The code that logs out is added later.
@@ -30,7 +30,7 @@ export function AccountDetails({ user, error, logOutProps }: AccountDetailsProps
                 <div>
                   <dt className="text-sm font-semibold text-muted-foreground">Name</dt>
                   <dd>
-                    {user.firstName} {user.lastName}
+                    {user.first_name} {user.last_name}
                   </dd>
                 </div>
                 <div>
@@ -39,7 +39,13 @@ export function AccountDetails({ user, error, logOutProps }: AccountDetailsProps
                 </div>
                 <div>
                   <dt className="text-sm font-semibold text-muted-foreground">Member since</dt>
-                  <dd>{user.memberSince}</dd>
+                  <dd>
+                    {new Date(user.created_at).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </dd>
                 </div>
               </dl>
             </CardContent>

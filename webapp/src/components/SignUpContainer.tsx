@@ -24,7 +24,8 @@ export function SignUpContainer() {
 
     setError(undefined);
     setFieldErrors({});
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const firstName = formData.get("firstName");
     const lastName = formData.get("lastName");
     const email = formData.get("email");
@@ -60,6 +61,9 @@ export function SignUpContainer() {
       const result = await signUp(firstName, lastName, email, password);
       localStorage.setItem("token", result.access_token);
       router.push("/app");
+      // Next.js keeps this page in memory after we leave it, so clear it for the next visitor.
+      form.reset();
+      setStatus("idle");
     } catch (problem) {
       if (problem instanceof ApiError && problem.status === 409) {
         setFieldErrors({ email: "This email is already registered. Try to log in." });
