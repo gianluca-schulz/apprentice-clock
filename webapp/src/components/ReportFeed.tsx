@@ -35,7 +35,6 @@ export function ReportFeed({ groups }: { groups: ReportGroup[] }) {
     { groups: [], used: 0 },
   ).groups;
 
-  // All reports are loaded already, so showing more is instant.
   function loadMore() {
     if (!hasMore) return;
     setCount((current) => current + PAGE_SIZE);

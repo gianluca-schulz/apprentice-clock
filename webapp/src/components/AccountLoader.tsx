@@ -12,12 +12,9 @@ type State =
   | { status: "ready"; user: User }
   | { status: "failed" };
 
-// Loads the signed-in user (GET /auth/me) and gives it to the look of the account screen.
-// The same pattern as Greeting and use-reports.ts.
 export function AccountLoader() {
   const router = useRouter();
   const [state, setState] = useState<State>({ status: "loading" });
-
 
   function handleSignOut() {
     localStorage.removeItem("token");

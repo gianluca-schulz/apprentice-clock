@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ButtonLink";
 
-// Shown when there is no report with the id in the URL (the API answered 404).
 export function ReportNotFound() {
   return (
     <>

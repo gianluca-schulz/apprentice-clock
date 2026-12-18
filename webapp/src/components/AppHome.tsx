@@ -20,7 +20,6 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
   return (
     <div className="grid gap-6">
       <div>
-        {/* The greeting is a client component: it asks the API for the name in the browser. */}
         <div className="mb-1 text-lg font-semibold">
           <Greeting />
         </div>

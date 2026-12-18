@@ -6,8 +6,6 @@ import { ReportList } from "@/components/ReportList";
 import { filterByDays, groupByMonth } from "@/lib/reports";
 import { useReports } from "@/lib/use-reports";
 
-// Loads the reports and gives them to the look of the list. from and to come from the URL (the page reads them).
-// The backend cannot filter by day yet, so the filter is applied here, in the browser.
 export function ReportsLoader({ from, to }: { from?: string; to?: string }) {
   const state = useReports();
 

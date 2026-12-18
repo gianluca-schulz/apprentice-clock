@@ -6,12 +6,9 @@ import { buttonVariants } from "@/components/ui/button";
 
 // The app bar: the bar at the top of every page under /app. It replaces the navbar there,
 // so there is only ever one bar on a screen.
-// It is a client component, because it needs the current URL (usePathname) to mark the current page
-// and the router to leave the app (useRouter).
 export function AppBar() {
   const pathname = usePathname();
   const router = useRouter();
-
 
   function handleSignOut() {
     localStorage.removeItem("token");

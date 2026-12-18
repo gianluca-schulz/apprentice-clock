@@ -11,9 +11,6 @@ import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { creatableDays, freeDays } from "@/lib/reports";
 import { useReports } from "@/lib/use-reports";
 
-// Create report: write a report for a day in the past that has no report yet.
-// The taken days come from the API, so the calendar can grey them out.
-// Today's report is a separate screen (/app/reports/today).
 export function CreateReportLoader() {
   const state = useReports();
 
@@ -50,7 +47,6 @@ export function CreateReportLoader() {
 }
 
 function CreateForm({ reportedDays }: { reportedDays: string[] }) {
-  // The date is worked out here, after loading, so the server and the browser never disagree about it.
   const today = new Date();
   const range = creatableDays(today);
   const free = freeDays(reportedDays, today);

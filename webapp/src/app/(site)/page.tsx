@@ -1,7 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { Card, CardContent } from "@/components/ui/card";
 
-// The steps under "How it works".
 const howItWorks = [
   "Create an account.",
   "Write your report at the end of the day.",

@@ -19,8 +19,6 @@ type State =
   | { status: "not-found" }
   | { status: "failed" };
 
-// Loads one report and shows the edit screen for it. The same pattern as use-reports.ts,
-// with one more case: the API answers 404 if the report does not exist (or is not yours).
 export function EditReportLoader({ id }: { id: string }) {
   const [state, setState] = useState<State>({ status: "loading" });
 
