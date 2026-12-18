@@ -2,9 +2,9 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { ReportForm } from "@/components/ReportForm";
 import { addReport, ApiError } from "@/lib/api";
 import { toDayText } from "@/lib/dates";
-import { ReportForm } from "./ReportForm";
 
 export function CreateReportContainer({
   forToday = false,

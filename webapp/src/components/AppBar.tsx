@@ -12,8 +12,7 @@ export function AppBar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // TODO (Gianluca): write the sign-out here. Two steps, in this order:
-  // remove the token from localStorage, then send the user to /login.
+
   function handleSignOut() {
     localStorage.removeItem("token");
     router.replace("/login");

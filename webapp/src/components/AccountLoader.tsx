@@ -18,9 +18,11 @@ export function AccountLoader() {
   const router = useRouter();
   const [state, setState] = useState<State>({ status: "loading" });
 
-  // TODO (Gianluca): write the sign-out here, the same two steps as in the app bar:
-  // remove the token from localStorage, then send the user to /login.
-  function handleSignOut() {}
+
+  function handleSignOut() {
+    localStorage.removeItem("token");
+    router.replace("/login");
+  }
 
   useEffect(() => {
     async function load() {
