@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ButtonLink";
 
-// Shown when the page calls notFound(): there is no report with this id.
-export default function ReportNotFound() {
+// Shown when there is no report with the id in the URL (the API answered 404).
+export function ReportNotFound() {
   return (
     <>
       <h1 className="text-3xl font-bold tracking-tight">Report not found</h1>

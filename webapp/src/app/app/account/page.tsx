@@ -1,6 +1,5 @@
-import { AccountDetails } from "@/components/AccountDetails";
-import { madeUpUser } from "@/lib/made-up-data";
+import { AccountLoader } from "@/components/AccountLoader";
 
 export default function AccountPage() {
-  return <AccountDetails user={madeUpUser} />;
+  return <AccountLoader />;
 }
