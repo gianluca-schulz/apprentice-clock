@@ -10,7 +10,7 @@ const meResponseSchema = z.object({
   created_at: z.string(),
   updated_at: z.string(),
 });
-// A report as the backend sends it (ReportResponse). The date is text like "2026-12-02".
+
 const reportSchema = z.object({
   id: z.string(),
   user_id: z.string(),
@@ -86,12 +86,10 @@ export async function getMe() {
   return jsonReturn("/auth/me", meResponseSchema);
 }
 
-// All reports of the signed-in user, newest first.
 export async function getReports() {
   return jsonReturn("/reports", z.array(reportSchema));
 }
 
-// One report. The backend answers 404 if it does not exist or belongs to someone else.
 export async function getReport(reportId: string) {
   return jsonReturn(`/reports/${reportId}`, reportSchema);
 }
