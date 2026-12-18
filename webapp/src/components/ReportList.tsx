@@ -3,11 +3,11 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { FormMessage } from "@/components/FormMessage";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportFeed } from "@/components/ReportFeed";
-import type { MadeUpReportGroup } from "@/lib/made-up-data";
+import type { ReportGroup } from "@/lib/reports";
 
 type ReportListProps = {
   // The reports, newest first, grouped by month.
-  groups: MadeUpReportGroup[];
+  groups: ReportGroup[];
   // The filter form, shown above the list.
   filter?: ReactNode;
   // True if a filter is active. Then an empty list means "nothing matches", not "no reports yet".

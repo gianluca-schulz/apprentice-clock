@@ -4,13 +4,13 @@ import { Greeting } from "@/components/Greeting";
 import { ReportItem } from "@/components/ReportItem";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import type { MadeUpReport } from "@/lib/made-up-data";
+import type { Report } from "@/lib/api";
 
 type AppHomeProps = {
   dateText: string;
   // The title of today's report, or null if it is not written yet.
   todayTitle: string | null;
-  reports: MadeUpReport[];
+  reports: Report[];
   // If set, the reports could not be loaded.
   error?: string;
 };
