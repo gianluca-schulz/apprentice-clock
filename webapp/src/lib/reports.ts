@@ -1,5 +1,5 @@
 import type { Report } from "@/lib/api";
-import { fromDayText, toDayText } from "@/lib/dates";
+import { toDayText } from "@/lib/dates";
 
 export type ReportGroup = { month: string; reports: Report[] };
 
@@ -9,23 +9,14 @@ export function todayText(today: Date): string {
   return today.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 }
 
-export function reportDateText(day: string): string {
-  const date = fromDayText(day);
-  if (!date) return day;
+export function reportDateText(date: Date): string {
   return date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-}
-
-export function filterByDays(reports: Report[], from?: string, to?: string): Report[] {
-  return reports.filter((report) => (!from || report.date >= from) && (!to || report.date <= to));
 }
 
 export function groupByMonth(reports: Report[]): ReportGroup[] {
   const groups: ReportGroup[] = [];
   for (const report of reports) {
-    const date = fromDayText(report.date);
-    const label = date
-      ? date.toLocaleDateString("en-GB", { month: "long", year: "numeric" })
-      : report.date;
+    const label = report.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
     const last = groups[groups.length - 1];
     if (last && last.month === label) {
       last.reports.push(report);

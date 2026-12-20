@@ -3,11 +3,17 @@
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { ReportFilter } from "@/components/ReportFilter";
 import { ReportList } from "@/components/ReportList";
-import { filterByDays, groupByMonth } from "@/lib/reports";
+import { groupByMonth } from "@/lib/reports";
 import { useReports } from "@/lib/use-reports";
 
+const PAGE_SIZE = 10;
+
 export function ReportsLoader({ from, to }: { from?: string; to?: string }) {
-  const state = useReports();
+  return <ReportsView key={`${from}-${to}`} from={from} to={to} />;
+}
+
+function ReportsView({ from, to }: { from?: string; to?: string }) {
+  const { state, loadMore } = useReports({ from, to, limit: PAGE_SIZE });
 
   if (state.status === "loading") {
     return <PageSkeleton />;
@@ -20,10 +26,13 @@ export function ReportsLoader({ from, to }: { from?: string; to?: string }) {
 
   return (
     <ReportList
-      feedKey={`${from}-${to}`}
-      groups={groupByMonth(filterByDays(state.reports, from, to))}
+      groups={groupByMonth(state.reports)}
       filter={filter}
       filtered={Boolean(from || to)}
+      hasMore={state.nextCursor !== null}
+      loadingMore={state.loadingMore}
+      moreFailed={state.moreFailed}
+      onLoadMore={loadMore}
     />
   );
 }

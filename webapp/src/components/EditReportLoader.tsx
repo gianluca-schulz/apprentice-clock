@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
 import { ApiError, getReport } from "@/lib/api";
 import type { Report } from "@/lib/api";
-import { formatDay } from "@/lib/dates";
+import { formatDate } from "@/lib/dates";
 
 type State =
   | { status: "loading" }
@@ -63,7 +63,7 @@ export function EditReportLoader({ id }: { id: string }) {
   return (
     <>
       {breadcrumb}
-      <p className="mt-6 text-muted-foreground">{formatDay(report.date)}</p>
+      <p className="mt-6 text-muted-foreground">{formatDate(report.date)}</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">Edit report</h1>
       <Card className="mt-8">
         <CardContent>

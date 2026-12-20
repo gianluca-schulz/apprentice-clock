@@ -7,14 +7,16 @@ import { todayText } from "@/lib/reports";
 import { useReports } from "@/lib/use-reports";
 
 export function AppHomeLoader() {
-  const state = useReports();
+  const today = new Date();
+  const day = toDayText(today);
+  const { state: latest } = useReports({ limit: 3 });
+  const { state: todays } = useReports({ from: day, to: day, limit: 1 });
 
-  if (state.status === "loading") {
+  if (latest.status === "loading" || todays.status === "loading") {
     return <PageSkeleton />;
   }
 
-  const today = new Date();
-  if (state.status === "failed") {
+  if (latest.status === "failed" || todays.status === "failed") {
     return (
       <AppHome
         dateText={todayText(today)}
@@ -25,12 +27,12 @@ export function AppHomeLoader() {
     );
   }
 
-  const todaysReport = state.reports.find((report) => report.date === toDayText(today));
+  const todaysReport = todays.reports[0];
   return (
     <AppHome
       dateText={todayText(today)}
       todayTitle={todaysReport ? todaysReport.title || "Untitled report" : null}
-      reports={state.reports.slice(0, 3)}
+      reports={latest.reports}
     />
   );
 }

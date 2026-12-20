@@ -3,42 +3,23 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { FormMessage } from "@/components/FormMessage";
 import { ReportItem } from "@/components/ReportItem";
 import type { ReportGroup } from "@/lib/reports";
 
-const PAGE_SIZE = 8;
+type ReportFeedProps = {
+  groups: ReportGroup[];
+  hasMore: boolean;
+  loadingMore: boolean;
+  moreFailed: boolean;
+  onLoadMore: () => void;
+};
 
-// The reports, grouped by month, but only a few at first. More are added when the person
-// scrolls to the bottom (like on social media), or presses "Load more".
-// It is a client component, because it remembers how many reports are shown (useState)
-// and watches the scrolling (IntersectionObserver).
-export function ReportFeed({ groups }: { groups: ReportGroup[] }) {
-  const [count, setCount] = useState(PAGE_SIZE);
+export function ReportFeed({ groups, hasMore, loadingMore, moreFailed, onLoadMore }: ReportFeedProps) {
   const sentinel = useRef<HTMLDivElement>(null);
-  // Becomes true when the person scrolls for the first time. Before that, nothing loads by itself,
-  // so the list starts with exactly PAGE_SIZE reports, even on a tall screen.
   const [hasScrolled, setHasScrolled] = useState(false);
 
   const total = groups.reduce((sum, group) => sum + group.reports.length, 0);
-  const hasMore = count < total;
-
-  // Take reports from the groups until "count" is reached.
-  // "used" is how many reports the groups in front already took.
-  const visibleGroups = groups.reduce<{ groups: ReportGroup[]; used: number }>(
-    (result, group) => {
-      const reports = group.reports.slice(0, Math.max(count - result.used, 0));
-      return {
-        groups: reports.length > 0 ? [...result.groups, { ...group, reports }] : result.groups,
-        used: result.used + reports.length,
-      };
-    },
-    { groups: [], used: 0 },
-  ).groups;
-
-  function loadMore() {
-    if (!hasMore) return;
-    setCount((current) => current + PAGE_SIZE);
-  }
 
   useEffect(() => {
     const onScroll = () => setHasScrolled(true);
@@ -46,26 +27,24 @@ export function ReportFeed({ groups }: { groups: ReportGroup[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // When the invisible element at the bottom comes into view (200px early), and the person
-  // has scrolled, load more. Without scrolling, the "Load more" button does the job.
   useEffect(() => {
     const element = sentinel.current;
-    if (!element || !hasMore || !hasScrolled) return;
+    if (!element || !hasMore || !hasScrolled || loadingMore || moreFailed) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) loadMore();
+        if (entries[0].isIntersecting) onLoadMore();
       },
       { rootMargin: "200px" },
     );
     observer.observe(element);
     return () => observer.disconnect();
-    // loadMore changes on every render, but it only needs the latest "count".
+    // onLoadMore changes on every render, but it only needs the latest list.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasMore, hasScrolled, count]);
+  }, [hasMore, hasScrolled, loadingMore, moreFailed, total]);
 
   return (
     <>
-      {visibleGroups.map((group) => (
+      {groups.map((group) => (
         <Card key={group.month} className="mt-6">
           <CardHeader>
             <h2 className="text-xl font-bold">{group.month}</h2>
@@ -81,14 +60,15 @@ export function ReportFeed({ groups }: { groups: ReportGroup[] }) {
       ))}
 
       <div ref={sentinel} className="mt-8 grid justify-items-center gap-3">
+        {moreFailed && <FormMessage>Could not load more reports. Try again.</FormMessage>}
         {hasMore && (
-          <Button type="button" variant="outline" onClick={loadMore}>
-            Load more
+          <Button type="button" variant="outline" onClick={onLoadMore} disabled={loadingMore}>
+            {loadingMore ? "Loading..." : "Load more"}
           </Button>
         )}
         <p role="status" className="text-sm text-muted-foreground">
           {hasMore
-            ? `Showing ${count} of ${total} reports.`
+            ? `Showing ${total} reports.`
             : `You have reached the end. ${total} reports.`}
         </p>
       </div>
