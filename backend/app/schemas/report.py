@@ -19,6 +19,11 @@ class ReportResponse(BaseModel):
     description: str
 
 
+class ReportPage(BaseModel):
+    items: list[ReportResponse]
+    next_cursor: datetime.date | None
+
+
 class ReportUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str | None = None
