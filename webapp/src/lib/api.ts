@@ -31,6 +31,29 @@ const reportPageSchema = z.object({
   next_cursor: z.string().nullable(),
 });
 
+const signInInput = z.object({
+  email: z.email(),
+  password: z.string().min(1),
+});
+
+const signUpInput = z.object({
+  first_name: z.string().trim().min(1).max(32),
+  last_name: z.string().trim().min(1).max(32),
+  email: z.email(),
+  password: z.string().min(8).max(32),
+});
+
+const addReportInput = z.object({
+  date: z.iso.date(),
+  title: z.string(),
+  description: z.string(),
+});
+
+const updateReportInput = z.object({
+  title: z.string(),
+  description: z.string(),
+});
+
 export type Report = z.infer<typeof reportSchema>;
 export type User = z.infer<typeof meResponseSchema>;
 
@@ -44,13 +67,14 @@ export class ApiError extends Error {
 }
 
 export async function signIn(email: string, password: string) {
+  const input = signInInput.parse({ email: email, password: password });
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
   const response = await fetch(`${config.backendUrl}/auth/token`, {
     method: "POST",
     headers: headers,
-    body: JSON.stringify({ email: email, password: password }),
+    body: JSON.stringify(input),
   });
   if (!response.ok) {
     throw new ApiError(response.status, "request failed");
@@ -64,18 +88,19 @@ export async function signUp(
   email: string,
   password: string
 ) {
+  const input = signUpInput.parse({
+    first_name: firstName,
+    last_name: lastName,
+    email: email,
+    password: password,
+  });
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
   const response = await fetch(`${config.backendUrl}/auth/register`, {
     method: "POST",
     headers: headers,
-    body: JSON.stringify({
-      first_name: firstName,
-      last_name: lastName,
-      email: email,
-      password: password,
-    }),
+    body: JSON.stringify(input),
   });
   if (!response.ok) {
     throw new ApiError(response.status, "request failed");
@@ -120,7 +145,7 @@ export async function getReports(
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const response = await fetch(`${config.backendUrl}//reports?${params.toString()}`, {
+  const response = await fetch(`${config.backendUrl}/reports?${params.toString()}`, {
     method: "GET",
     headers: headers,
   });
@@ -162,6 +187,11 @@ export async function deleteReport(reportId: string) {
 }
 
 export async function addReport(date: string, title: string, description: string) {
+  const input = addReportInput.parse({
+    date: date,
+    title: title,
+    description: description,
+  });
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -172,11 +202,7 @@ export async function addReport(date: string, title: string, description: string
   const response = await fetch(`${config.backendUrl}/reports`, {
     method: "POST",
     headers: headers,
-    body: JSON.stringify({
-      date: date,
-      title: title,
-      description: description,
-    }),
+    body: JSON.stringify(input),
   });
   if (!response.ok) {
     throw new ApiError(response.status, "request failed");
@@ -185,6 +211,7 @@ export async function addReport(date: string, title: string, description: string
 }
 
 export async function updateReport(reportId: string, title: string, description: string) {
+  const input = updateReportInput.parse({ title: title, description: description });
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -195,7 +222,7 @@ export async function updateReport(reportId: string, title: string, description:
   const response = await fetch(`${config.backendUrl}/reports/${reportId}`, {
     method: "PATCH",
     headers: headers,
-    body: JSON.stringify({ title: title, description: description }),
+    body: JSON.stringify(input),
   });
   if (!response.ok) {
     throw new ApiError(response.status, "request failed");

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { z } from "zod";
 import { ReportForm } from "@/components/ReportForm";
 import { ApiError, updateReport } from "@/lib/api";
 
@@ -40,6 +41,8 @@ export function EditReportContainer({
         setError("This report does not exist any more.");
       } else if (problem instanceof ApiError) {
         setError("The site had a problem. Try again later.");
+      } else if (problem instanceof z.ZodError) {
+        setError("Your changes could not be saved. Check the title and the description.");
       } else {
         setError("Can't reach the Website.");
       }
