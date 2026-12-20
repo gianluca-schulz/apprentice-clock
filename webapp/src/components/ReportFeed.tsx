@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ReportItem } from "@/components/ReportItem";
-import type { MadeUpReportGroup } from "@/lib/made-up-data";
+import type { ReportGroup } from "@/lib/reports";
 
 const PAGE_SIZE = 8;
 
@@ -12,9 +12,8 @@ const PAGE_SIZE = 8;
 // scrolls to the bottom (like on social media), or presses "Load more".
 // It is a client component, because it remembers how many reports are shown (useState)
 // and watches the scrolling (IntersectionObserver).
-export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
+export function ReportFeed({ groups }: { groups: ReportGroup[] }) {
   const [count, setCount] = useState(PAGE_SIZE);
-  const [loading, setLoading] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
   // Becomes true when the person scrolls for the first time. Before that, nothing loads by itself,
   // so the list starts with exactly PAGE_SIZE reports, even on a tall screen.
@@ -25,7 +24,7 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
 
   // Take reports from the groups until "count" is reached.
   // "used" is how many reports the groups in front already took.
-  const visibleGroups = groups.reduce<{ groups: MadeUpReportGroup[]; used: number }>(
+  const visibleGroups = groups.reduce<{ groups: ReportGroup[]; used: number }>(
     (result, group) => {
       const reports = group.reports.slice(0, Math.max(count - result.used, 0));
       return {
@@ -37,13 +36,8 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
   ).groups;
 
   function loadMore() {
-    if (loading || !hasMore) return;
-    setLoading(true);
-    // Made-up waiting time, so the loading state can be seen. The real call to the backend comes later.
-    setTimeout(() => {
-      setCount((current) => current + PAGE_SIZE);
-      setLoading(false);
-    }, 400);
+    if (!hasMore) return;
+    setCount((current) => current + PAGE_SIZE);
   }
 
   useEffect(() => {
@@ -65,9 +59,9 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
     );
     observer.observe(element);
     return () => observer.disconnect();
-    // loadMore changes on every render, but it only needs the latest "loading" and "count".
+    // loadMore changes on every render, but it only needs the latest "count".
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasMore, hasScrolled, loading, count]);
+  }, [hasMore, hasScrolled, count]);
 
   return (
     <>
@@ -88,16 +82,14 @@ export function ReportFeed({ groups }: { groups: MadeUpReportGroup[] }) {
 
       <div ref={sentinel} className="mt-8 grid justify-items-center gap-3">
         {hasMore && (
-          <Button type="button" variant="outline" onClick={loadMore} disabled={loading}>
-            {loading ? "Loading..." : "Load more"}
+          <Button type="button" variant="outline" onClick={loadMore}>
+            Load more
           </Button>
         )}
         <p role="status" className="text-sm text-muted-foreground">
-          {loading
-            ? "Loading more reports..."
-            : hasMore
-              ? `Showing ${count} of ${total} reports.`
-              : `You have reached the end. ${total} reports.`}
+          {hasMore
+            ? `Showing ${count} of ${total} reports.`
+            : `You have reached the end. ${total} reports.`}
         </p>
       </div>
     </>

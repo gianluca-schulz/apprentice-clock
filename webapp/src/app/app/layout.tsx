@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { AppBar } from "@/components/AppBar";
+import { AuthGuard } from "@/components/AuthGuard";
 
 // The layout of every page under /app: the app bar at the top and a centred column.
 // The public pages have the navbar instead (see the (site) layout).
@@ -18,7 +19,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       >
         <AppBar />
       </Suspense>
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+        <AuthGuard>{children}</AuthGuard>
+      </main>
     </>
   );
 }

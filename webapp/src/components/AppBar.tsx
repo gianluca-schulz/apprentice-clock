@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 
 // The app bar: the bar at the top of every page under /app. It replaces the navbar there,
 // so there is only ever one bar on a screen.
-// It is a client component, because it needs the current URL (usePathname) to mark the current page.
 export function AppBar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  function handleSignOut() {
+    localStorage.removeItem("token");
+    router.replace("/login");
+  }
 
   // Home is only current on /app itself. Reports is current on /app/reports and every page below it.
   const links = [
@@ -56,6 +61,9 @@ export function AppBar() {
         >
           Account
         </Link>
+        <button type="button" onClick={handleSignOut} className={linkClass(false)}>
+          Sign out
+        </button>
       </nav>
     </header>
   );

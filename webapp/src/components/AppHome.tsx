@@ -1,15 +1,16 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { FormMessage } from "@/components/FormMessage";
+import { Greeting } from "@/components/Greeting";
 import { ReportItem } from "@/components/ReportItem";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import type { MadeUpReport } from "@/lib/made-up-data";
+import type { Report } from "@/lib/api";
 
 type AppHomeProps = {
   dateText: string;
   // The title of today's report, or null if it is not written yet.
   todayTitle: string | null;
-  reports: MadeUpReport[];
+  reports: Report[];
   // If set, the reports could not be loaded.
   error?: string;
 };
@@ -19,6 +20,9 @@ export function AppHome({ dateText, todayTitle, reports, error }: AppHomeProps) 
   return (
     <div className="grid gap-6">
       <div>
+        <div className="mb-1 text-lg font-semibold">
+          <Greeting />
+        </div>
         <p className="text-muted-foreground">{dateText}</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight">Today</h1>
       </div>

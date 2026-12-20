@@ -1,6 +1,11 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { Card, CardContent } from "@/components/ui/card";
-import { howItWorks } from "@/lib/made-up-data";
+
+const howItWorks = [
+  "Create an account.",
+  "Write your report at the end of the day.",
+  "Find every earlier report in one list.",
+];
 
 // The landing page is a "bento" grid: big rounded cards of different sizes.
 // On a phone the cards are stacked, from the tablet width (md) on they sit side by side in 12 columns.

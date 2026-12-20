@@ -4,10 +4,7 @@ import { signUp, ApiError } from "@/lib/api";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-// The sign-up counterpart of SignInContainer. Same pattern: it holds the state,
-// reads the form, calls the api helper and handles the three kinds of failure.
-// What is new: four fields, one error text per field (fieldErrors), and a check
-// of the backend's rules (RegisterRequest) before anything is sent.
+
 export function SignUpContainer() {
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "loading">("idle");
@@ -24,7 +21,8 @@ export function SignUpContainer() {
 
     setError(undefined);
     setFieldErrors({});
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const firstName = formData.get("firstName");
     const lastName = formData.get("lastName");
     const email = formData.get("email");
@@ -38,8 +36,6 @@ export function SignUpContainer() {
       return;
     }
 
-    // The backend's rules, checked first so the user sees what is wrong at once:
-    // names 1 to 32 characters (spaces at the ends do not count), password 8 to 32.
     const problems: typeof fieldErrors = {};
     if (firstName.trim().length < 1 || firstName.trim().length > 32) {
       problems.firstName = "Enter a first name with up to 32 characters.";
@@ -60,6 +56,8 @@ export function SignUpContainer() {
       const result = await signUp(firstName, lastName, email, password);
       localStorage.setItem("token", result.access_token);
       router.push("/app");
+      form.reset();
+      setStatus("idle");
     } catch (problem) {
       if (problem instanceof ApiError && problem.status === 409) {
         setFieldErrors({ email: "This email is already registered. Try to log in." });
