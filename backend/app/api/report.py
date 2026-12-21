@@ -43,7 +43,7 @@ async def get_reports(
     date_from: Annotated[datetime.date | None, Query(alias="from")] = None,
 ) -> ReportPage:
     reports, next_cursor = await list_reports(
-        session=session, user=user.id, date_to=date_to, cursor=cursor, limit=limit, date_from=date_from
+        session=session, user_id=user.id, date_to=date_to, cursor=cursor, limit=limit, date_from=date_from
     )
     return ReportPage(items=[ReportResponse.model_validate(report) for report in reports], next_cursor=next_cursor)
 
