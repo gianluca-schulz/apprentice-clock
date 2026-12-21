@@ -8,11 +8,13 @@ import { PageSkeleton } from "@/components/PageSkeleton";
 import { CreateReportContainer } from "@/components/CreateReportContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { UnsavedChangesGuard } from "@/components/UnsavedChangesGuard";
+import { toDayText } from "@/lib/dates";
 import { creatableDays, freeDays } from "@/lib/reports";
 import { useReports } from "@/lib/use-reports";
 
 export function CreateReportLoader() {
-  const state = useReports();
+  const range = creatableDays(new Date());
+  const { state } = useReports({ from: range.first, to: range.last, limit: 100 });
 
   const breadcrumb = (
     <Breadcrumb
@@ -40,7 +42,7 @@ export function CreateReportLoader() {
           <FormMessage>Could not load your reports. Try again later.</FormMessage>
         </div>
       ) : (
-        <CreateForm reportedDays={state.reports.map((report) => report.date)} />
+        <CreateForm reportedDays={state.reports.map((report) => toDayText(report.date))} />
       )}
     </>
   );

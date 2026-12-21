@@ -3,6 +3,7 @@ import { SignInForm } from "@/components/SignInForm";
 import { signIn, ApiError } from "@/lib/api";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { z } from "zod";
 
 export function SignInContainer() {
   const router = useRouter();
@@ -30,6 +31,8 @@ export function SignInContainer() {
         setError("Login failed. Email or password is wrong");
       } else if (problem instanceof ApiError) {
         setError("The site had a problem. Try again later.");
+      } else if (problem instanceof z.ZodError) {
+        setError("Enter a valid email address and your password.");
       } else {
         setError("Can't reach the Website.");
       }

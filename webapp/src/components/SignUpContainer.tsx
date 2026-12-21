@@ -3,6 +3,7 @@ import { SignUpForm } from "@/components/SignUpForm";
 import { signUp, ApiError } from "@/lib/api";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { z } from "zod";
 
 
 export function SignUpContainer() {
@@ -65,6 +66,8 @@ export function SignUpContainer() {
         setError("Some of your data is not valid. Check the fields and try again.");
       } else if (problem instanceof ApiError) {
         setError("The site had a problem. Try again later.");
+      } else if (problem instanceof z.ZodError) {
+        setError("Check your details: names up to 32 characters, a valid email and a password of 8 to 32 characters.");
       } else {
         setError("Can't reach the Website.");
       }

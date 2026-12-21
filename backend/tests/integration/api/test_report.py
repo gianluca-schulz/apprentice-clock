@@ -74,8 +74,7 @@ def test_get_reports_returns_empty_list_without_reports(client, auth_header):
     response = client.get("/api/v1/reports", headers=auth_header)
     assert response.status_code == 200
     body = response.json()
-    assert len(body) == 0
-    assert body == []
+    assert len(body["items"]) == 0
 
 
 def test_get_reports_returns_newest_date_first(client, auth_header):
@@ -88,10 +87,10 @@ def test_get_reports_returns_newest_date_first(client, auth_header):
     list_response = client.get("/api/v1/reports", headers=auth_header)
     assert list_response.status_code == 200
     body = list_response.json()
-    assert len(body) == 3
-    assert body[0]["date"] == "2027-11-26"
-    assert body[1]["date"] == "2026-11-26"
-    assert body[2]["date"] == "2025-11-26"
+    assert len(body["items"]) == 3
+    assert body["items"][0]["date"] == "2027-11-26"
+    assert body["items"][1]["date"] == "2026-11-26"
+    assert body["items"][2]["date"] == "2025-11-26"
 
 
 def test_get_reports_returns_only_own_reports(client, auth_header, second_auth_header):
@@ -103,10 +102,10 @@ def test_get_reports_returns_only_own_reports(client, auth_header, second_auth_h
     second_list_response = client.get("/api/v1/reports", headers=second_auth_header)
     assert first_list_response.status_code == 200
     assert second_list_response.status_code == 200
-    assert len(first_list_response.json()) == 1
-    assert len(second_list_response.json()) == 1
-    assert first_list_response.json()[0]["date"] == REQUEST_2026["date"]
-    assert second_list_response.json()[0]["date"] == REQUEST_2025["date"]
+    assert len(first_list_response.json()["items"]) == 1
+    assert len(second_list_response.json()["items"]) == 1
+    assert first_list_response.json()["items"][0]["date"] == REQUEST_2026["date"]
+    assert second_list_response.json()["items"][0]["date"] == REQUEST_2025["date"]
 
 
 def test_get_report_returns_200_and_the_report(client, auth_header, created_report):
@@ -152,7 +151,7 @@ def test_delete_report_returns_204_and_removes_it(client, created_report, auth_h
     assert get_response.status_code == 404
     list_response = client.get("/api/v1/reports", headers=auth_header)
     assert list_response.status_code == 200
-    ids = [report["id"] for report in list_response.json()]
+    ids = [report["id"] for report in list_response.json()["items"]]
     assert created_report["id"] not in ids
 
 
@@ -244,3 +243,43 @@ def test_patch_report_without_token_returns_401(client):
 def test_patch_report_with_invalid_id_returns_422(client, auth_header):
     update = client.patch("/api/v1/reports/abc", json={}, headers=auth_header)
     assert update.status_code == 422
+
+
+@pytest.mark.parametrize("limit", [0, 101])
+def test_get_reports_with_invalid_limit_returns_422(client, auth_header, limit):
+    response = client.get("/api/v1/reports", params={"limit": limit}, headers=auth_header)
+    assert response.status_code == 422
+
+
+def test_get_reports_filters_by_from_and_to(client, auth_header):
+    for request in (REQUEST_2026, REQUEST_2025, REQUEST_2027):
+        post_response = client.post("/api/v1/reports", json=request, headers=auth_header)
+        assert post_response.status_code == 201
+    response = client.get("/api/v1/reports", params={"from": "2026-01-01", "to": "2026-12-31"}, headers=auth_header)
+    assert response.status_code == 200
+    items = response.json()["items"]
+    assert len(items) == 1
+    assert items[0]["date"] == REQUEST_2026["date"]
+
+
+def test_get_reports_pages_to_the_end(client, auth_header):
+    for request in (REQUEST_2026, REQUEST_2025, REQUEST_2027):
+        post_response = client.post("/api/v1/reports", json=request, headers=auth_header)
+        assert post_response.status_code == 201
+
+    first_response = client.get("/api/v1/reports", params={"limit": 2}, headers=auth_header)
+    assert first_response.status_code == 200
+    first_page = first_response.json()
+    assert len(first_page["items"]) == 2
+    assert first_page["next_cursor"] is not None
+
+    second_response = client.get(
+        "/api/v1/reports", params={"limit": 2, "cursor": first_page["next_cursor"]}, headers=auth_header
+    )
+    assert second_response.status_code == 200
+    second_page = second_response.json()
+    assert len(second_page["items"]) == 1
+    assert second_page["next_cursor"] is None
+
+    ids = [report["id"] for report in first_page["items"] + second_page["items"]]
+    assert len(set(ids)) == 3

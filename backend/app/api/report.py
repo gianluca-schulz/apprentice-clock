@@ -1,10 +1,12 @@
+import datetime
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Query, status
 
 from app.dependencies.auth import CurrentUser
 from app.dependencies.database import CurrentSession
-from app.schemas.report import ReportRequest, ReportResponse, ReportUpdate
+from app.schemas.report import ReportPage, ReportRequest, ReportResponse, ReportUpdate
 from app.services.report import (
     ReportAlreadyExistsError,
     ReportNotFoundError,
@@ -32,9 +34,18 @@ async def post_report(session: CurrentSession, body: ReportRequest, user: Curren
 
 
 @router.get("", status_code=status.HTTP_200_OK)
-async def get_reports(session: CurrentSession, user: CurrentUser) -> list[ReportResponse]:
-    report_list = await list_reports(session=session, user_id=user.id)
-    return [ReportResponse.model_validate(report) for report in report_list]
+async def get_reports(
+    session: CurrentSession,
+    user: CurrentUser,
+    date_to: Annotated[datetime.date | None, Query(alias="to")] = None,
+    cursor: datetime.date | None = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    date_from: Annotated[datetime.date | None, Query(alias="from")] = None,
+) -> ReportPage:
+    reports, next_cursor = await list_reports(
+        session=session, user_id=user.id, date_to=date_to, cursor=cursor, limit=limit, date_from=date_from
+    )
+    return ReportPage(items=[ReportResponse.model_validate(report) for report in reports], next_cursor=next_cursor)
 
 
 @router.get("/{report_id}", status_code=status.HTTP_200_OK)

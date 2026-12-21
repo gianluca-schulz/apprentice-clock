@@ -14,12 +14,23 @@ type ReportListProps = {
   filtered?: boolean;
   // If set, the reports could not be loaded.
   error?: string;
-  // Changes when the filter changes. Then the list starts again from the first reports.
-  feedKey?: string;
+  hasMore?: boolean;
+  loadingMore?: boolean;
+  moreFailed?: boolean;
+  onLoadMore?: () => void;
 };
 
 // Only the look of the list of all reports. The page gives it the data.
-export function ReportList({ groups, filter, filtered = false, error, feedKey }: ReportListProps) {
+export function ReportList({
+  groups,
+  filter,
+  filtered = false,
+  error,
+  hasMore = false,
+  loadingMore = false,
+  moreFailed = false,
+  onLoadMore,
+}: ReportListProps) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -44,7 +55,13 @@ export function ReportList({ groups, filter, filtered = false, error, feedKey }:
           </CardContent>
         </Card>
       ) : (
-        <ReportFeed key={feedKey} groups={groups} />
+        <ReportFeed
+          groups={groups}
+          hasMore={hasMore}
+          loadingMore={loadingMore}
+          moreFailed={moreFailed}
+          onLoadMore={onLoadMore ?? (() => {})}
+        />
       )}
     </>
   );

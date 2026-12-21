@@ -20,8 +20,11 @@ export function fromDayText(text: string | undefined): Date | undefined {
 }
 
 // "30 Nov 2026", for the button that shows the choice.
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
 export function formatDay(text: string): string {
   const date = fromDayText(text);
-  if (!date) return text;
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return date ? formatDate(date) : text;
 }

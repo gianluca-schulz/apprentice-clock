@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { z } from "zod";
 import { ReportForm } from "@/components/ReportForm";
 import { addReport, ApiError } from "@/lib/api";
 import { toDayText } from "@/lib/dates";
@@ -47,6 +48,8 @@ export function CreateReportContainer({
         setError("Some of your data is not valid. Check the fields and try again.");
       } else if (problem instanceof ApiError) {
         setError("The site had a problem. Try again later.");
+      } else if (problem instanceof z.ZodError) {
+        setError("Pick a real day and try again.");
       } else {
         setError("Can't reach the Website.");
       }
