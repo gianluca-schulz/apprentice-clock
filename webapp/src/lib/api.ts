@@ -26,6 +26,15 @@ const reportSchema = z.object({
   description: z.string(),
 });
 
+const reportFiltersInput = z.object({
+  from: z.iso.date().optional(),
+  to: z.iso.date().optional(),
+  cursor: z.iso.date().optional(),
+  limit: z.number().int().min(1).max(100).optional(),
+});
+
+const reportIdInput = z.uuid();
+
 const reportPageSchema = z.object({
   items: z.array(reportSchema),
   next_cursor: z.string().nullable(),
@@ -127,18 +136,19 @@ export async function getMe() {
 export async function getReports(
   filters: { from?: string; to?: string; cursor?: string; limit?: number } = {},
 ) {
+  const input = reportFiltersInput.parse(filters);
   const params = new URLSearchParams();
-  if (filters.from !== undefined) {
-    params.set("from", filters.from);
+  if (input.from !== undefined) {
+    params.set("from", input.from);
   }
-  if (filters.limit !== undefined) {
-    params.set("limit", String(filters.limit));
+  if (input.limit !== undefined) {
+    params.set("limit", String(input.limit));
   }
-  if (filters.to !== undefined) {
-    params.set("to", filters.to);
+  if (input.to !== undefined) {
+    params.set("to", input.to);
   }
-  if (filters.cursor !== undefined) {
-    params.set("cursor", filters.cursor);
+  if (input.cursor !== undefined) {
+    params.set("cursor", input.cursor);
   }
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {};
@@ -156,12 +166,13 @@ export async function getReports(
 }
 
 export async function getReport(reportId: string) {
+  const id = reportIdInput.parse(reportId);
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {};
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const response = await fetch(`${config.backendUrl}/reports/${reportId}`, {
+  const response = await fetch(`${config.backendUrl}/reports/${id}`, {
     method: "GET",
     headers: headers,
   });
@@ -172,12 +183,13 @@ export async function getReport(reportId: string) {
 }
 
 export async function deleteReport(reportId: string) {
+  const id = reportIdInput.parse(reportId);
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {};
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const response = await fetch(`${config.backendUrl}/reports/${reportId}`, {
+  const response = await fetch(`${config.backendUrl}/reports/${id}`, {
     method: "DELETE",
     headers: headers,
   });
@@ -211,6 +223,7 @@ export async function addReport(date: string, title: string, description: string
 }
 
 export async function updateReport(reportId: string, title: string, description: string) {
+  const id = reportIdInput.parse(reportId);
   const input = updateReportInput.parse({ title: title, description: description });
   const token = localStorage.getItem("token");
   const headers: Record<string, string> = {
@@ -219,7 +232,7 @@ export async function updateReport(reportId: string, title: string, description:
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const response = await fetch(`${config.backendUrl}/reports/${reportId}`, {
+  const response = await fetch(`${config.backendUrl}/reports/${id}`, {
     method: "PATCH",
     headers: headers,
     body: JSON.stringify(input),
