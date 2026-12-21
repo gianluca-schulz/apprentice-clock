@@ -69,8 +69,9 @@ async def test_unknown_user_raises_integrity_error_and_not_report_already_exists
 
 
 async def test_user_without_reports_returns_empty_list(session, saved_user):
-    reportlist = await list_reports(session=session, user_id=saved_user.id)
+    reportlist, next_cursor = await list_reports(session=session, user_id=saved_user.id)
     assert len(reportlist) == 0
+    assert next_cursor is None
 
 
 async def test_reports_return_ordered(session, session_factory, saved_user):
@@ -78,19 +79,33 @@ async def test_reports_return_ordered(session, session_factory, saved_user):
     await create_report(session=session, body=REQUEST_2025, user_id=saved_user.id)
     await create_report(session=session, body=REQUEST_2027, user_id=saved_user.id)
     async with session_factory() as list_session:
-        reportlist = await list_reports(session=list_session, user_id=saved_user.id)
+        reportlist, next_cursor = await list_reports(session=list_session, user_id=saved_user.id)
         assert len(reportlist) == 3
+        assert next_cursor is None
         assert reportlist[0].date == REQUEST_2027.date
         assert reportlist[1].date == REQUEST_2026.date
         assert reportlist[2].date == REQUEST_2025.date
+
+
+async def test_limit_cuts_the_list_and_sets_next_cursor(session, session_factory, saved_user):
+    await create_report(session=session, body=REQUEST_2026, user_id=saved_user.id)
+    await create_report(session=session, body=REQUEST_2025, user_id=saved_user.id)
+    await create_report(session=session, body=REQUEST_2027, user_id=saved_user.id)
+    async with session_factory() as list_session:
+        reportlist, next_cursor = await list_reports(session=list_session, user_id=saved_user.id, limit=2)
+        assert reportlist[0].date == REQUEST_2027.date
+        assert reportlist[1].date == REQUEST_2026.date
+        assert next_cursor == REQUEST_2026.date
+        assert len(reportlist) == 2
 
 
 async def test_list_contains_only_own_reports(session, session_factory, saved_user, second_saved_user):
     await create_report(session=session, body=REQUEST_2026, user_id=saved_user.id)
     await create_report(session=session, body=REQUEST_2025, user_id=second_saved_user.id)
     async with session_factory() as list_session:
-        reportlist = await list_reports(session=list_session, user_id=saved_user.id)
+        reportlist, next_cursor = await list_reports(session=list_session, user_id=saved_user.id)
         assert len(reportlist) == 1
+        assert next_cursor is None
         assert reportlist[0].date == REQUEST_2026.date
         assert reportlist[0].user_id == saved_user.id
 
