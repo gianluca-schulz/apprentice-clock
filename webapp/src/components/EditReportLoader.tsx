@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { z } from "zod";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { DeleteReportContainer } from "@/components/DeleteReportContainer";
 import { FormMessage } from "@/components/FormMessage";
@@ -28,7 +29,10 @@ export function EditReportLoader({ id }: { id: string }) {
         const report = await getReport(id);
         setState({ status: "ready", report });
       } catch (problem) {
-        if (problem instanceof ApiError && problem.status === 404) {
+        if (
+          (problem instanceof ApiError && problem.status === 404) ||
+          problem instanceof z.ZodError
+        ) {
           setState({ status: "not-found" });
         } else {
           setState({ status: "failed" });
