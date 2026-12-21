@@ -243,3 +243,43 @@ def test_patch_report_without_token_returns_401(client):
 def test_patch_report_with_invalid_id_returns_422(client, auth_header):
     update = client.patch("/api/v1/reports/abc", json={}, headers=auth_header)
     assert update.status_code == 422
+
+
+@pytest.mark.parametrize("limit", [0, 101])
+def test_get_reports_with_invalid_limit_returns_422(client, auth_header, limit):
+    response = client.get("/api/v1/reports", params={"limit": limit}, headers=auth_header)
+    assert response.status_code == 422
+
+
+def test_get_reports_filters_by_from_and_to(client, auth_header):
+    for request in (REQUEST_2026, REQUEST_2025, REQUEST_2027):
+        post_response = client.post("/api/v1/reports", json=request, headers=auth_header)
+        assert post_response.status_code == 201
+    response = client.get("/api/v1/reports", params={"from": "2026-01-01", "to": "2026-12-31"}, headers=auth_header)
+    assert response.status_code == 200
+    items = response.json()["items"]
+    assert len(items) == 1
+    assert items[0]["date"] == REQUEST_2026["date"]
+
+
+def test_get_reports_pages_to_the_end(client, auth_header):
+    for request in (REQUEST_2026, REQUEST_2025, REQUEST_2027):
+        post_response = client.post("/api/v1/reports", json=request, headers=auth_header)
+        assert post_response.status_code == 201
+
+    first_response = client.get("/api/v1/reports", params={"limit": 2}, headers=auth_header)
+    assert first_response.status_code == 200
+    first_page = first_response.json()
+    assert len(first_page["items"]) == 2
+    assert first_page["next_cursor"] is not None
+
+    second_response = client.get(
+        "/api/v1/reports", params={"limit": 2, "cursor": first_page["next_cursor"]}, headers=auth_header
+    )
+    assert second_response.status_code == 200
+    second_page = second_response.json()
+    assert len(second_page["items"]) == 1
+    assert second_page["next_cursor"] is None
+
+    ids = [report["id"] for report in first_page["items"] + second_page["items"]]
+    assert len(set(ids)) == 3
