@@ -16,12 +16,9 @@ const reportSchema = z.object({
   id: z.string(),
   user_id: z.string(),
   date: z.iso.date().transform((text) => {
-    const date = fromDayText(text);
-    if (date === undefined) {
-      throw new Error("the backend sent a date that is not a day");
-    }
-    return date;
-  }),
+  const [year, month, day] = text.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}),
   title: z.string(),
   description: z.string(),
 });
